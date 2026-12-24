@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f2433">
+<title>Washmart price editor</title>
+<style>
+/* Layout idea: one column tool. Load CSV, apply bulk change, fix single rows, download CSV. */
+:root{--ink:#0f2433;--paper:#f2f6f9;--card:#fff;--line:#c9d6df;--muted:#4a6272;--accent:#0b5cad;--changed:#fff3bf;--bad:#b42318;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--font)}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+h1{margin:0 0 4px;font-size:1.5rem}
+h2{margin:0 0 10px;font-size:1.1rem}
+p{margin:0 0 10px;color:var(--muted)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+label{display:grid;gap:4px;font-weight:700;font-size:.85rem}
+input,select,button{font:inherit;min-height:44px;border-radius:10px}
+input,select{border:2px solid var(--line);padding:0 10px;background:#fff;color:var(--ink);width:100%}
+button{border:2px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
+button.ghost{background:#fff;color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:.9rem}
+.tablewrap{overflow-x:auto;border:2px solid var(--ink);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th{background:var(--ink);color:#fff;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;padding:10px 8px}
+td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:middle}
+td input,td select{min-height:38px;width:100%}
+td.num input{width:92px;text-align:right}
+td.chg input,td.chg select{background:var(--changed)}
+tr.off td{opacity:.5}
+.warn{color:var(--bad);font-weight:700;font-size:.8rem}
+.status{font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Washmart price editor</h1>
+  <p>Change many prices at once, then download the new <b>prices.csv</b> and upload it to your website host. This page edits a copy on your device. It cannot change the live site by itself.</p>
+
+  <div class="card">
+    <h2>1. Load your price file</h2>
+    <div class="bar">
+      <label for="file">Choose prices.csv<input id="file" type="file" accept=".csv,text/csv"></label>
+      <button class="ghost" id="fetch" type="button">Load the live prices.csv</button>
+    </div>
+    <p class="note status" id="status" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="card" id="bulk" hidden>
+    <h2>2. Bulk change</h2>
+    <div class="grid">
+      <label for="b-scope">Apply to
+        <select id="b-scope"></select>
+      </label>
+      <label for="b-action">Change
+        <select id="b-action">
+          <option value="offer-pct">Offer price by %</option>
+          <option value="mrp-pct">MRP by %</option>
+          <option value="both-pct">MRP and offer price by %</option>
+          <option value="discount">Set offer price as % off MRP</option>
+          <option value="offer-amt">Offer price by ₹ amount</option>
+        </select>
+      </label>
+      <label for="b-val">Value (use minus to decrease)<input id="b-val" type="number" step="any" value="5" inputmode="decimal"></label>
+      <label for="b-round">Round to
+        <select id="b-round"><option value="1">Nearest ₹1</option><option value="5">Nearest ₹5</option><option value="10">Nearest ₹10</option><option value="0">No rounding</option></select>
+      </label>
+      <button id="apply" type="button">Apply to rows</button>
+    </div>
+    <p class="note" style="margin-top:10px">Example: choose "Offer price by %" and enter 10 to raise every offer price in the chosen category by 10%. Changed cells turn yellow. Nothing is final until you download.</p>
+  </div>
+
+  <div class="card" id="editor" hidden>
+    <h2>3. Check and fix single rows</h2>
+    <div class="bar" style="margin-bottom:10px">
+      <label for="e-filter" style="flex:1 1 220px">Find a row<input id="e-filter" type="search" placeholder="Item or SKU"></label>
+      <button class="ghost" id="undo" type="button">Undo all changes</button>
+      <button id="dl" type="button">Download prices.csv</button>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Category</th><th>SKU</th><th>Item</th><th>Unit</th><th>MRP ₹</th><th>Offer ₹</th><th>GST</th><th>Shown</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">To add a new item, add a row in Excel or Google Sheets using the same column order. Untick "Shown" to hide an item without deleting it.</p>
+  </div>
+</div>
+
+<script>
+const COLS = ["category","sku","item","unit","mrp","offer","gst","turnaround","active"];
+let data = [], orig = [];
+const $ = id => document.getElementById(id);
+
+function parseCSV(text) {
+  const rows = []; let row = [], f = "", q = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i+1] === "\n") i++; row.push(f); f = ""; if (row.some(x => x.trim())) rows.push(row); row = []; }
+    else f += c;
+  }
+  row.push(f); if (row.some(x => x.trim())) rows.push(row);
+  return rows;
+}
+const esc = v => /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+function toCSV() { return [COLS.join(",")].concat(data.map(r => COLS.map(c => esc(String(r[c] ?? ""))).join(","))).join("\r\n") + "\r\n"; }
+
+function load(text, label) {
+  const rows = parseCSV(text), head = rows.shift().map(h => h.trim().toLowerCase());
+  if (COLS.some(c => !head.includes(c))) { $("status").textContent = "This file is missing columns. Expected: " + COLS.join(", "); return; }
+  data = rows.map(r => Object.fromEntries(COLS.map(c => [c, (r[head.indexOf(c)] || "").trim()])));
+  data.forEach(r => { if (!r.active) r.active = "Y"; });
+  orig = JSON.parse(JSON.stringify(data));
+  $("status").textContent = "Loaded " + data.length + " items from " + label + ".";
+  $("bulk").hidden = false; $("editor").hidden = false;
+  const cats = [...new Set(data.map(r => r.category))];
+  $("b-scope").innerHTML = '<option value="*">All categories</option>' + cats.map(c => '<option>' + c.replace(/&/g, "&amp;") + '</option>').join("");
+  draw();
+}
+
+function draw() {
+  const f = $("e-filter").value.trim().toLowerCase();
+  const body = $("rows"); body.innerHTML = "";
+  data.forEach((r, i) => {
+    if (f && !(r.item + " " + r.sku).toLowerCase().includes(f)) return;
+    const o = orig[i] || {}, tr = document.createElement("tr");
+    if (/^n/i.test(r.active)) tr.className = "off";
+    const text = k => { const td = document.createElement("td"); td.textContent = r[k]; return td; };
+    tr.append(text("category"), text("sku"), text("item"), text("unit"));
+    const num = k => {
+      const td = document.createElement("td"); td.className = "num" + (r[k] !== o[k] ? " chg" : "");
+      const inp = document.createElement("input"); inp.type = "number"; inp.step = "any"; inp.min = "0"; inp.inputMode = "decimal"; inp.value = r[k];
+      inp.setAttribute("aria-label", k + " for " + r.item);
+      inp.onchange = () => { r[k] = inp.value; draw(); };
+      td.append(inp);
+      if (+r.offer > +r.mrp) { const w = document.createElement("div"); w.className = "warn"; w.textContent = "Offer above MRP"; td.append(w); }
+      return td;
+    };
+    tr.append(num("mrp"), num("offer"));
+    const g = document.createElement("td"); g.className = r.gst !== o.gst ? "chg" : "";
+    const sel = document.createElement("select"); sel.setAttribute("aria-label", "GST for " + r.item);
+    sel.innerHTML = '<option value="incl">Incl.</option><option value="excl">Extra</option>'; sel.value = /^e/i.test(r.gst) ? "excl" : "incl";
+    sel.onchange = () => { r.gst = sel.value; draw(); }; g.append(sel); tr.append(g);
+    const a = document.createElement("td"); a.className = r.active !== o.active ? "chg" : "";
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !/^n/i.test(r.active); cb.style.cssText = "width:24px;min-height:24px";
+    cb.setAttribute("aria-label", "Show " + r.item);
+    cb.onchange = () => { r.active = cb.checked ? "Y" : "N"; draw(); }; a.append(cb); tr.append(a);
+    body.append(tr);
+  });
+}
+
+function roundTo(n, step) { return step > 0 ? Math.round(n / step) * step : Math.round(n * 100) / 100; }
+function apply() {
+  const scope = $("b-scope").value, act = $("b-action").value, v = parseFloat($("b-val").value), step = parseFloat($("b-round").value);
+  if (isNaN(v)) { $("status").textContent = "Enter a number in Value."; return; }
+  let n = 0;
+  data.forEach(r => {
+    if (scope !== "*" && r.category !== scope) return;
+    let mrp = +r.mrp, off = +r.offer;
+    if (act === "offer-pct") off *= 1 + v / 100;
+    else if (act === "mrp-pct") mrp *= 1 + v / 100;
+    else if (act === "both-pct") { mrp *= 1 + v / 100; off *= 1 + v / 100; }
+    else if (act === "discount") off = mrp * (1 - v / 100);
+    else if (act === "offer-amt") off += v;
+    r.mrp = String(Math.max(0, roundTo(mrp, step))); r.offer = String(Math.max(0, roundTo(off, step))); n++;
+  });
+  $("status").textContent = "Changed " + n + " rows. Review the yellow cells, then download.";
+  draw();
+}
+function download() {
+  const bad = data.filter(r => +r.offer > +r.mrp).length;
+  if (bad && !confirm(bad + " rows have an offer price above MRP. Download anyway?")) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([toCSV()], {type:"text/csv;charset=utf-8"}));
+  a.download = "prices.csv"; document.body.append(a); a.click(); a.remove();
+  $("status").textContent = "Downloaded prices.csv. Upload it to your site to go live.";
+}
+
+$("file").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => load(t, f.name)); };
+$("fetch").onclick = () => fetch("prices.csv", {cache:"no-cache"}).then(r => { if (!r.ok) throw 0; return r.text(); })
+  .then(t => load(t, "the live site")).catch(() => $("status").textContent = "Could not load prices.csv from here. Choose the file instead.");
+$("apply").onclick = apply;
+$("e-filter").oninput = draw;
+$("undo").onclick = () => { data = JSON.parse(JSON.stringify(orig)); $("status").textContent = "All changes undone."; draw(); };
+$("dl").onclick = download;
+</script>
+</body>
+</html>

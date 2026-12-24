@@ -1,0 +1,46 @@
+category,sku,item,unit,mrp,offer,gst,turnaround,active
+Wash & fold,WM-WF-001,"Wash & fold, everyday wear",per kg,129,69,incl,48 hrs,Y
+Wash & fold,WM-WF-002,"Wash & iron, everyday wear",per kg,119,99,incl,48 hrs,Y
+Wash & fold,WM-WF-003,"Premium wash, delicates",per kg,170,139,incl,72 hrs,Y
+Wash & fold,WM-WF-004,Whites wash and brighten,per kg,140,119,incl,48 hrs,Y
+Dry clean - Men,WM-DM-001,Shirt / T-shirt,per piece,120,99,incl,3 days,Y
+Dry clean - Men,WM-DM-002,Trousers / Jeans,per piece,140,119,incl,3 days,Y
+Dry clean - Men,WM-DM-003,Kurta / Pyjama set,per set,260,219,incl,3 days,Y
+Dry clean - Men,WM-DM-004,Blazer / Jacket,per piece,280,239,incl,4 days,Y
+Dry clean - Men,WM-DM-005,"Suit, 2 piece",per set,450,399,incl,4 days,Y
+Dry clean - Men,WM-DM-006,Sherwani,per piece,750,649,excl,5 days,Y
+Dry clean - Men,WM-DM-007,Sweater / Cardigan,per piece,190,159,incl,4 days,Y
+Dry clean - Men,WM-DM-008,Overcoat / Long coat,per piece,500,429,incl,5 days,Y
+Dry clean - Women,WM-DW-001,"Saree, plain / cotton",per piece,250,199,incl,4 days,Y
+Dry clean - Women,WM-DW-002,"Saree, silk / heavy work",per piece,420,349,incl,5 days,Y
+Dry clean - Women,WM-DW-003,"Salwar suit, 3 piece",per set,330,279,incl,4 days,Y
+Dry clean - Women,WM-DW-004,Dress / Gown,per piece,420,359,incl,4 days,Y
+Dry clean - Women,WM-DW-005,Blouse,per piece,100,79,incl,3 days,Y
+Dry clean - Women,WM-DW-006,Dupatta / Stole,per piece,100,79,incl,3 days,Y
+Dry clean - Women,WM-DW-007,"Lehenga, 3 piece",per set,950,799,excl,6 days,Y
+Household,WM-HH-001,"Bedsheet, single",per piece,140,119,incl,3 days,Y
+Household,WM-HH-002,"Bedsheet, double",per piece,200,169,incl,3 days,Y
+Household,WM-HH-003,Pillow cover,per piece,40,30,incl,3 days,Y
+Household,WM-HH-004,"Towel, bath",per piece,70,55,incl,3 days,Y
+Household,WM-HH-005,"Curtain, per panel",per panel,240,199,incl,5 days,Y
+Household,WM-HH-006,"Blanket, single",per piece,300,259,incl,5 days,Y
+Household,WM-HH-007,"Quilt / Razai, double",per piece,450,389,incl,5 days,Y
+Household,WM-HH-008,Sofa cover,per piece,260,219,incl,5 days,Y
+Household,WM-HH-009,Carpet / Rug cleaning,per sq ft,32,25,excl,7 days,Y
+Steam press,WM-SP-001,Shirt / Trouser press,per piece,25,18,incl,24 hrs,Y
+Steam press,WM-SP-002,Kurta press,per piece,30,22,incl,24 hrs,Y
+Steam press,WM-SP-003,Saree press and fold,per piece,90,69,incl,24 hrs,Y
+Steam press,WM-SP-004,Suit / Blazer press,per piece,130,99,incl,24 hrs,Y
+Shoes & bags,WM-SB-001,"Sports shoes, deep clean",per pair,450,399,incl,4 days,Y
+Shoes & bags,WM-SB-002,"Leather shoes, clean and polish",per pair,520,449,incl,4 days,Y
+Shoes & bags,WM-SB-003,Sandals / Slippers,per pair,200,159,incl,3 days,Y
+Shoes & bags,WM-SB-004,"Handbag, small",per piece,600,499,incl,5 days,Y
+Shoes & bags,WM-SB-005,Backpack / Laptop bag,per piece,420,349,incl,5 days,Y
+Specialty & bridal,WM-SX-001,Leather / Suede jacket,per piece,1300,1099,excl,7 days,Y
+Specialty & bridal,WM-SX-002,Woollen shawl,per piece,260,209,incl,4 days,Y
+Specialty & bridal,WM-SX-003,Pashmina / Silk scarf,per piece,380,319,incl,5 days,Y
+Specialty & bridal,WM-SX-004,Bridal lehenga / Wedding gown,per piece,2400,1999,excl,8 days,Y
+Specialty & bridal,WM-SX-005,Stain removal add-on,per spot,150,99,incl,with service,Y
+Express,WM-EX-001,Express wash & fold,per kg,170,149,incl,24 hrs,Y
+Express,WM-EX-002,Same-day dry clean add-on,per order,150,119,incl,same day,Y
+Express,WM-EX-003,Express steam press,per piece,45,35,incl,6 hrs,Y

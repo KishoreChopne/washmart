@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2433">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2433'/%3E%3Cpath d='M16 12v-1a2.5 2.5 0 1 0-2.5-2.5M16 12l9 6.5a1 1 0 0 1-.6 1.8H7.6a1 1 0 0 1-.6-1.8z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Washmart price list</title>
+<meta name="claude:search" content="Mobile-first price list for Washmart, a dry clean and laundry shop in Deonar, Mumbai. Browse categories, search and filter items with unit, MRP, offer price and GST status in rupees, then request a quote on WhatsApp or call. Includes a pin code delivery check, enquiry form and policy links. Looks like a laundry rate card or catalogue, with no cart or checkout.">
+<style>
+/* Layout idea: sticky brand bar, compact intro, filter strip, category-grouped rate card (table on desktop, stacked cards on phones), then delivery check, enquiry form and legal footer. */
+:root{
+  --ink:#0f2433;
+  --paper:#f2f6f9;
+  --card:#ffffff;
+  --line:#c9d6df;
+  --muted:#4a6272;
+  --accent:#0b5cad;
+  --accent-soft:#e3effa;
+  --head:#0f2433;
+  --head-ink:#ffffff;
+  --wa:#0f7a40;
+  --wa-ink:#ffffff;
+  --off:#b42318;
+  --off-soft:#fde8e6;
+  --ok:#0f6b3a;
+  --ok-soft:#dcf3e5;
+  --warn:#8a4b00;
+  --warn-soft:#fdf0d5;
+  --ph:#fff3bf;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6eff5;--paper:#0b1721;--card:#12222e;--line:#2b4254;--muted:#9bb2c2;
+    --accent:#7ab8f3;--accent-soft:#16344c;--head:#1c3a50;--head-ink:#ffffff;
+    --wa:#27c36a;--wa-ink:#04170c;--off:#ff8f84;--off-soft:#3f1a17;
+    --ok:#6fdc9c;--ok-soft:#12361f;--warn:#f2c46b;--warn-soft:#3a2a0c;--ph:#4a4010;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6eff5;--paper:#0b1721;--card:#12222e;--line:#2b4254;--muted:#9bb2c2;
+  --accent:#7ab8f3;--accent-soft:#16344c;--head:#1c3a50;--head-ink:#ffffff;
+  --wa:#27c36a;--wa-ink:#04170c;--off:#ff8f84;--off-soft:#3f1a17;
+  --ok:#6fdc9c;--ok-soft:#12361f;--warn:#f2c46b;--warn-soft:#3a2a0c;--ph:#4a4010;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--font);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ph{background:var(--ph);padding:0 4px;border-radius:3px;border-bottom:1px dashed var(--muted)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--head);color:var(--head-ink)}
+.top{padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand b{font-size:1.35rem;letter-spacing:.01em;font-weight:800}
+.brand small{display:block;font-size:.72rem;opacity:.85;line-height:1.1}
+.tag{width:34px;height:34px;border-radius:8px;background:#fff;color:#0f2433;display:grid;place-items:center}
+.top nav{display:flex;gap:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid transparent;font:700 .95rem/1 var(--font);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.wa{background:var(--wa);color:var(--wa-ink)}
+.btn.call{background:transparent;color:inherit;border-color:currentColor}
+.btn.line{background:var(--card);color:var(--accent);border-color:var(--accent)}
+.top .btn{min-height:40px;padding:0 12px}
+.top .btn.call{color:#fff}
+
+.notice{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:.9rem}
+.notice .wrap{padding-top:6px;padding-bottom:6px;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.85rem}
+.notice b{font-weight:700}
+
+/* intro */
+.intro{padding:14px 0 4px}
+h1{margin:0 0 6px;font-size:1.75rem;line-height:1.15;text-wrap:balance}
+.intro p{margin:0;max-width:62ch;color:var(--muted);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px;font-size:.82rem;color:var(--muted)}
+.meta span b{color:var(--ink)}
+
+/* controls */
+.controls{display:grid;gap:8px;padding:8px 0}
+.search{position:relative}
+.search input{width:100%;height:48px;padding:0 14px 0 44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.search .ico{position:absolute;left:13px;top:14px;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filters label{display:grid;gap:4px;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.filters select{height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:500;text-transform:none;letter-spacing:0;padding:0 10px}
+.check{display:flex!important;align-items:center;gap:10px;min-height:44px;text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important;color:var(--ink)!important}
+.check input{width:22px;height:22px;accent-color:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;margin:0 -16px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.chip{scroll-snap-align:start;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 .92rem/1 var(--font);cursor:pointer}
+.chip .n{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#04121e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#04121e}}
+.chip[aria-pressed="true"] .n{color:inherit;opacity:.85}
+.resultbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);padding:2px 0 8px}
+.linkbtn{background:none;border:0;color:var(--accent);font:600 .9rem var(--font);text-decoration:underline;cursor:pointer;padding:8px 0}
+
+/* rate card */
+.group{margin:0 0 22px}
+.group h2{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1.15rem}
+.group h2 .ico{color:var(--accent)}
+.group h2 small{font-weight:500;color:var(--muted);font-size:.85rem}
+.rate{display:block;width:100%;background:var(--card);border:2px solid var(--head);border-radius:12px;overflow:hidden}
+.rate [role=rowgroup]{display:block}
+.rate [role=row]{display:grid;gap:4px 10px;align-items:center}
+.rate .hd{display:none;background:var(--head);color:var(--head-ink);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.rate .hd [role=columnheader]{padding:10px 12px}
+.rate .it{padding:12px;border-top:2px solid var(--line);grid-template-columns:1fr 1fr 1fr;grid-template-areas:"item item item" "unit mrp offer" "gst act act"}
+.rate .it:first-child{border-top:0}
+.c-item{grid-area:item}.c-unit{grid-area:unit}.c-mrp{grid-area:mrp}.c-offer{grid-area:offer}.c-gst{grid-area:gst}.c-act{grid-area:act}
+.rate [data-l]::before{content:attr(data-l);display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.c-gst::before,.c-act::before,.c-item::before{display:none!important}
+.nm{display:block;font-weight:700;font-size:1.05rem;line-height:1.25}
+.sku{display:block;font:.78rem/1.4 var(--mono);color:var(--muted)}
+.c-unit{font-weight:600}
+.c-mrp s{color:var(--muted);font-variant-numeric:tabular-nums}
+.c-mrp s,.c-offer b{font-size:1.05rem}
+.c-offer b{display:block;font-size:1.4rem;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.c-offer .sv{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:999px;background:var(--off-soft);color:var(--off);font-size:.75rem;font-weight:700}
+.c-offer .tot{display:block;font-size:.75rem;color:var(--muted);font-weight:500}
+.gst{display:inline-block;padding:3px 9px;border-radius:6px;font-size:.78rem;font-weight:700;border:1.5px solid}
+.gst.incl{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.gst.excl{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.c-act .btn{width:100%;min-height:44px;padding:0 10px;font-size:.88rem}
+@media (min-width:760px){
+  .rate .hd{display:grid}
+  .rate [role=row]{grid-template-columns:minmax(0,2.5fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.6fr);gap:10px}
+  .rate .it{padding:10px 12px;grid-template-areas:"item unit mrp offer gst act"}
+  .rate .it:nth-child(even){background:color-mix(in srgb,var(--accent-soft) 45%,var(--card))}
+  .rate [data-l]::before{display:none}
+  .c-act .btn{font-size:.82rem}
+  .c-offer b{font-size:1.25rem}
+}
+.empty{padding:28px 16px;text-align:center;background:var(--card);border:2px dashed var(--line);border-radius:12px}
+.empty p{margin:0 0 14px}
+.more{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--accent-soft);border-radius:12px;margin-top:6px}
+.more p{margin:0;font-weight:600}
+
+/* sections */
+section.panel{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px 16px;margin:24px 0}
+.panel h2{margin:0 0 6px;font-size:1.3rem}
+.panel>p{margin:0 0 14px;color:var(--muted);max-width:64ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.field{display:grid;gap:5px;flex:1 1 200px}
+.field label{font-weight:700;font-size:.9rem}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+.field textarea{min-height:92px;resize:vertical}
+.field .err{display:none;color:var(--off);font-size:.85rem;font-weight:600}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select{border-color:var(--off)}
+.hint{font-size:.85rem;color:var(--muted)}
+.result{margin-top:12px;padding:12px 14px;border-radius:10px;border:2px solid;font-weight:600;display:none}
+.result.show{display:block}
+.result.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.result.mid{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.result.no{background:var(--off-soft);color:var(--off);border-color:var(--off)}
+.result span{display:block;font-weight:400;color:var(--ink);margin-top:2px}
+.dgrid{display:grid;gap:10px;margin-top:16px}
+.dgrid div{padding:10px 12px;border-left:4px solid var(--accent);background:var(--paper);border-radius:0 8px 8px 0;font-size:.93rem}
+.dgrid b{display:block}
+@media (min-width:760px){.dgrid{grid-template-columns:repeat(3,1fr)}section.panel{padding:24px}}
+.form{display:grid;gap:12px}
+.form .row{align-items:start}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* footer */
+footer{background:var(--head);color:var(--head-ink);padding:26px 0 18px;margin-top:30px}
+footer a{color:#cfe6fb}
+footer .cols{display:grid;gap:18px}
+@media (min-width:760px){footer .cols{grid-template-columns:1.2fr 1fr 1fr}}
+footer h3{margin:0 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+footer p,footer ul{margin:0;padding:0;list-style:none;font-size:.93rem}
+footer li{margin:4px 0}
+footer .ph{color:#0f2433}
+.legal{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);font-size:.82rem;opacity:.9}
+.policies{margin:0 0 24px}
+details.pol{background:var(--card);border:2px solid var(--line);border-radius:12px;margin:10px 0}
+details.pol summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:48px}
+details.pol .body{padding:0 16px 14px;max-width:70ch}
+details.pol ul{padding-left:20px;margin:6px 0}
+details.pol li{margin:5px 0}
+
+/* bottom action bar (phones) */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--line)}
+.bar .btn{flex:1}
+.bar .btn.call{color:var(--accent);border-color:var(--accent)}
+@media (min-width:760px){.bar{display:none}body{padding-bottom:0}}
+@media (max-width:420px){.top .btn span{display:none}.top .btn{padding:0 12px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 8V7a2 2 0 1 0-2-2M12 8l9 6.5a1 1 0 0 1-.6 1.8H3.6a1 1 0 0 1-.6-1.8L12 8z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></symbol>
+  <symbol id="i-iron" viewBox="0 0 24 24"><path d="M3 18h18v2H3z"/><path d="M5 18c0-5 3-9 8-9h2a4 4 0 0 1 4 4v5"/></symbol>
+  <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M2 17v-4l5-2 3 3h7a5 5 0 0 1 5 5v0H2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-all" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5A8.5 8.5 0 1 1 21 12z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Washmart home">
+      <span class="tag" aria-hidden="true"><svg class="ico"><use href="#i-hanger"/></svg></span>
+      <span><b>Washmart</b><small>Dry clean &amp; laundry · Deonar, Mumbai</small></span>
+    </a>
+    <nav aria-label="Contact">
+      <a class="btn call" data-call href="tel:+918369630741"><svg class="ico"><use href="#i-phone"/></svg><span>Call</span></a>
+      <a class="btn wa" data-wa href="https://wa.me/918369630741"><svg class="ico"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="notice" id="top">
+  <div class="wrap">
+    <span><b>India only.</b> All prices in ₹ (INR).</span>
+    <span><b>Pickup &amp; delivery</b> in Deonar and nearby, or walk in at the shop.</span>
+    <a href="#delivery">Check your pin code</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Washmart price list</h1>
+    <p>Rates for dry cleaning, laundry, steam press, household items and shoes. Pick an item and tap the WhatsApp button to ask for a quote. We confirm the final bill after we see the garment.</p>
+    <div class="meta">
+      <span>Rates effective <b id="price-date"></b></span>
+      <span>Turnaround shown per item</span>
+      <span>No online payment. Pay at pickup or delivery.</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="search">
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="sr" for="q">Search items or SKU</label>
+      <input id="q" type="search" placeholder="Search shirt, saree, curtain, WM-DC-001" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="filters">
+      <label for="f-gst">GST status
+        <select id="f-gst">
+          <option value="all">All items</option>
+          <option value="incl">GST inclusive</option>
+          <option value="excl">GST extra</option>
+        </select>
+      </label>
+      <label for="f-sort">Sort by
+        <select id="f-sort">
+          <option value="cat">Category</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="off">Biggest saving</option>
+          <option value="az">Name A to Z</option>
+        </select>
+      </label>
+      <label class="check" for="f-offers"><input type="checkbox" id="f-offers"> Show discounted items only</label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  </div>
+
+  <div class="resultbar">
+    <span id="count" role="status" aria-live="polite"></span>
+    <button class="linkbtn" id="reset" type="button">Clear filters</button>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="more">
+    <p>Item not listed? Send a photo and we will quote it.</p>
+    <a class="btn wa" data-wa-general href="https://wa.me/918369630741"><svg class="ico"><use href="#i-chat"/></svg>Ask on WhatsApp</a>
+  </div>
+
+  <section class="panel" id="delivery" aria-labelledby="d-h">
+    <h2 id="d-h">Pickup and delivery</h2>
+    <p>We serve India only. Pickup and delivery run in and around Deonar, Mumbai. Enter your 6-digit pin code to see what is available. We do not ship outside India.</p>
+    <div class="row">
+      <div class="field" style="max-width:260px">
+        <label for="pin">Your pin code</label>
+        <input id="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="e.g. 400088">
+      </div>
+    </div>
+    <div class="result" id="pin-result" role="status" aria-live="polite"></div>
+    <div class="dgrid">
+      <div><b>Local pickup and delivery</b>Deonar, Govandi, Chembur and nearby pin codes. Slot confirmed on WhatsApp.</div>
+      <div><b>Walk in</b>Drop and collect at the shop during opening hours. Keep your token slip.</div>
+      <div><b>Outside Mumbai</b>No regular service. Courier of garments within India only by prior arrangement.</div>
+    </div>
+  </section>
+
+  <section class="panel" id="enquiry" aria-labelledby="e-h">
+    <h2 id="e-h">Request a quote</h2>
+    <p>Fill this in and we reply on WhatsApp. The button opens WhatsApp with your details already typed. Nothing is saved on this website.</p>
+    <form class="form" id="enq" novalidate>
+      <div class="row">
+        <div class="field" id="w-name"><label for="q-name">Your name</label><input id="q-name" autocomplete="name"><span class="err">Enter your name.</span></div>
+        <div class="field" id="w-phone"><label for="q-phone">Mobile number</label><input id="q-phone" inputmode="tel" autocomplete="tel-national" maxlength="14" placeholder="10-digit mobile"><span class="err">Enter a 10-digit Indian mobile number starting 6 to 9.</span></div>
+      </div>
+      <div class="row">
+        <div class="field" id="w-pin"><label for="q-pin">Pin code</label><input id="q-pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"><span class="err">Enter a valid 6-digit pin code.</span></div>
+        <div class="field"><label for="q-service">Service</label>
+          <select id="q-service">
+            <option>Dry clean</option><option>Wash &amp; fold / iron</option><option>Steam press</option>
+            <option>Household (bedsheets, curtains, blankets)</option><option>Shoes and bags</option>
+            <option>Wedding or specialty wear</option><option>Not sure, need advice</option>
+          </select>
+        </div>
+        <div class="field"><label for="q-mode">Pickup or walk-in</label>
+          <select id="q-mode"><option>Pickup and delivery</option><option>I will walk in</option></select>
+        </div>
+      </div>
+      <div class="field"><label for="q-notes">Items and quantity</label><textarea id="q-notes" placeholder="e.g. 3 shirts, 1 silk saree, 2 double bedsheets"></textarea></div>
+      <div class="actions">
+        <a class="btn wa" id="enq-wa" href="https://wa.me/918369630741"><svg class="ico"><use href="#i-chat"/></svg>Send enquiry on WhatsApp</a>
+        <a class="btn line" data-call href="tel:+918369630741"><svg class="ico"><use href="#i-phone"/></svg>Call <span class="ph" data-phone-text>+91 83696 30741</span></a>
+      </div>
+      <p class="hint">Calling? Shop hours are Tue–Sun, 10:00 am – 8:00 pm (closed Monday).</p>
+    </form>
+  </section>
+
+  <div class="policies" id="policies">
+    <details class="pol" id="privacy">
+      <summary>Privacy policy</summary>
+      <div class="body">
+        <p>We follow the Digital Personal Data Protection Act, 2023.</p>
+        <ul>
+          <li>We collect only your name, mobile number, pin code and the items you list, to reply to your enquiry and arrange pickup.</li>
+          <li>This website has no accounts, no online payments and no ad trackers. The enquiry form opens WhatsApp. It does not send data to our servers.</li>
+          <li>Messages sent on WhatsApp are handled under WhatsApp's own terms. We keep order records only as long as needed for billing and legal needs.</li>
+          <li>You can ask us to correct or erase your details, or withdraw consent, by writing to <span class="ph">privacy@washmart.example</span>.</li>
+          <li>Grievance contact: <span class="ph">Name of owner</span>, Washmart, Deonar, Mumbai. We reply within 7 working days.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="pol" id="refund">
+      <summary>Refund, re-wash and damage policy</summary>
+      <div class="body">
+        <ul>
+          <li><b>Re-wash:</b> Not satisfied? Tell us within 48 hours of delivery and we re-process the item free of charge.</li>
+          <li><b>Refunds:</b> If we cannot complete a service, we refund what you paid. Refunds go back by UPI or bank transfer within 5 to 7 working days.</li>
+          <li><b>Damage or loss:</b> Report within 24 hours of delivery with the token or bill. Compensation is decided under the Consumer Protection Act, 2019 and is limited to <span class="ph">a stated multiple of the service charge</span>.</li>
+          <li><b>Care labels and risks:</b> We follow the garment's care label. We are not liable for colour bleed, shrinkage or fabric weakness that exists before cleaning, or for items left unclaimed for over <span class="ph">30 days</span>.</li>
+          <li><b>Cancellation:</b> Cancel before pickup at no charge. After pickup, cancel before processing starts.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="pol" id="terms">
+      <summary>Price and GST notes</summary>
+      <div class="body">
+        <ul>
+          <li>All prices are in Indian rupees (₹). MRP is our standard rate. Offer price is what you pay today.</li>
+          <li>"GST inclusive" means the offer price already includes GST. "GST extra" means GST at the stated rate is added to the bill.</li>
+          <li>Prices on this page are a guide. Heavy stains, embroidery, beadwork and special fabrics may cost more. We confirm before we start.</li>
+          <li>This website is a price list only. There is no cart and no online payment.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Washmart</h3>
+        <p>Retail dry clean and laundry<br>Shop No 2, Raikar Chambers<br>Deonar Village Road<br>Mumbai 400088, Maharashtra, India</p>
+      </div>
+      <div>
+        <h3>Business details</h3>
+        <ul>
+          <li>GSTIN: <span class="ph">27XXXXXXXXXXXZX</span></li>
+          <li>Legal name: <span class="ph">Registered business name</span></li>
+          <li>Phone / WhatsApp: <span class="ph" data-phone-text>+91 83696 30741</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Policies</h3>
+        <ul>
+          <li><a href="#privacy" data-open="privacy">Privacy policy</a></li>
+          <li><a href="#refund" data-open="refund">Refund and damage policy</a></li>
+          <li><a href="#terms" data-open="terms">Price and GST notes</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">Washmart serves customers in India only. All prices are in ₹ INR. Disputes are subject to courts in Mumbai, Maharashtra.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn call" data-call href="tel:+918369630741"><svg class="ico"><use href="#i-phone"/></svg>Call</a>
+  <a class="btn wa" data-wa-general href="https://wa.me/918369630741"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a>
+</div>
+
+<script>
+/* ---------- Shop settings: edit these before launch ---------- */
+const SHOP = {
+  name: "Washmart",
+  waNumber: "918369630741",      // country code 91 + 10-digit number, no + or spaces
+  phoneDisplay: "+91 83696 30741", 
+  priceDate: "20 Dec 2026",
+  gstRate: 18,                    // percent, used for "GST extra" items
+  // Pin codes where pickup and delivery run (placeholder list, confirm with the shop)
+  localPins: ["400088","400043","400071","400074","400075","400089","400022","400077","400042"]
+};
+
+/* ---------- Catalogue: loaded from prices.csv ----------
+   Columns: category, sku, item, unit, mrp, offer, gst (incl | excl), turnaround, active (Y | N)
+   Edit prices.csv in Excel or Google Sheets, or use admin.html for bulk changes. */
+const CAT_META = {            // optional icon and short note per category name
+  "Wash & fold":{icon:"drop",note:"by weight"},
+  "Dry clean - Men":{icon:"hanger",note:"per piece"},
+  "Dry clean - Women":{icon:"hanger",note:"per piece"},
+  "Household":{icon:"home",note:"bedding, curtains, covers"},
+  "Steam press":{icon:"iron",note:"press only"},
+  "Shoes & bags":{icon:"shoe",note:"cleaning and care"},
+  "Specialty & bridal":{icon:"star",note:"quoted after inspection"},
+  "Express":{icon:"bolt",note:"faster turnaround"}
+};
+let CATS = [], ITEMS = [];
+function parseCSV(text) {
+  const rows = []; let row = [], f = "", q = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i+1] === "\n") i++; row.push(f); f = ""; if (row.some(x => x.trim())) rows.push(row); row = []; }
+    else f += c;
+  }
+  row.push(f); if (row.some(x => x.trim())) rows.push(row);
+  return rows;
+}
+function buildCatalogue(text) {
+  const rows = parseCSV(text), head = rows.shift().map(h => h.trim().toLowerCase());
+  const ix = n => head.indexOf(n);
+  const get = (r, n) => (r[ix(n)] || "").trim();
+  const seen = new Map(); ITEMS = [];
+  rows.forEach(r => {
+    const mrp = parseFloat(get(r, "mrp")), offer = parseFloat(get(r, "offer"));
+    if (!get(r, "item") || !(offer >= 0)) return;
+    if (/^n/i.test(get(r, "active"))) return;
+    const cname = get(r, "category") || "Other";
+    if (!seen.has(cname)) { const m = CAT_META[cname] || {}; seen.set(cname, {id:"c" + seen.size, name:cname, icon:m.icon || "star", note:m.note || ""}); }
+    ITEMS.push({cat:seen.get(cname).id, sku:get(r, "sku"), name:get(r, "item"), unit:get(r, "unit"),
+      mrp:mrp >= offer ? mrp : offer, offer, gst:/^e/i.test(get(r, "gst")) ? "excl" : "incl", tat:get(r, "turnaround")});
+  });
+  CATS = [...seen.values()];
+  Object.keys(catById).forEach(k => delete catById[k]);
+  CATS.forEach(c => catById[c.id] = c);
+}
+async function loadPrices() {
+  $("list").innerHTML = '<div class="empty"><p>Loading prices…</p></div>';
+  try {
+    const res = await fetch("prices.csv", {cache:"no-cache"});
+    if (!res.ok) throw new Error(res.status);
+    const lm = res.headers.get("Last-Modified");
+    if (lm && !isNaN(new Date(lm))) $("price-date").textContent = new Date(lm).toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"});
+    buildCatalogue(await res.text());
+    render();
+  } catch (e) {
+    $("list").innerHTML = '<div class="empty"><p><b>Could not load the price list.</b><br>Check your connection and try again, or message us on WhatsApp.</p><button class="btn line" type="button" id="retry">Try again</button></div>';
+    $("count").textContent = "";
+    $("retry").onclick = loadPrices;
+  }
+}
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+const withGst = n => Math.round(n * (1 + SHOP.gstRate / 100));
+const pct = it => Math.round((1 - it.offer / it.mrp) * 100);
+const gstText = it => it.gst === "incl" ? "GST inclusive" : "plus " + SHOP.gstRate + "% GST (" + inr(withGst(it.offer)) + " with GST)";
+const catById = {};
+const svg = id => '<svg class="ico" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+const waLink = msg => "https://wa.me/" + SHOP.waNumber + "?text=" + encodeURIComponent(msg);
+const validPin = p => /^[1-9]\d{5}$/.test(p);
+
+const state = {q:"", cat:"all", gst:"all", sort:"cat", offers:false, pin:""};
+
+function pinLine() { return validPin(state.pin) ? "\nMy pin code: " + state.pin : ""; }
+function itemMessage(it) {
+  return "Hello " + SHOP.name + ", I would like a quote for:\n" +
+    "• " + it.name + " (" + catById[it.cat].name + ")\n" +
+    "• SKU: " + it.sku + "\n• Unit: " + it.unit + "\n" +
+    "• Price: " + inr(it.offer) + " (" + gstText(it) + ")" + pinLine() +
+    "\nPlease confirm pickup or delivery and timing.";
+}
+function generalMessage() {
+  return "Hello " + SHOP.name + ", I would like a quote." + pinLine();
+}
+
+/* ---------- Render ---------- */
+function matches(it, ignoreCat) {
+  if (!ignoreCat && state.cat !== "all" && it.cat !== state.cat) return false;
+  if (state.gst !== "all" && it.gst !== state.gst) return false;
+  if (state.offers && it.offer >= it.mrp) return false;
+  const q = state.q.trim().toLowerCase();
+  if (q) {
+    const hay = (it.name + " " + it.sku + " " + it.unit + " " + catById[it.cat].name).toLowerCase();
+    return q.split(/\s+/).every(w => hay.includes(w));
+  }
+  return true;
+}
+function rowHtml(it) {
+  const tot = it.gst === "excl" ? '<span class="tot">' + inr(withGst(it.offer)) + ' with ' + SHOP.gstRate + '% GST</span>' : "";
+  return '<div class="it" role="row">' +
+    '<div class="c-item" role="cell"><span class="nm">' + it.name + '</span><span class="sku">' + it.sku + ' · ' + it.tat + '</span></div>' +
+    '<div class="c-unit" role="cell" data-l="Unit">' + it.unit + '</div>' +
+    '<div class="c-mrp" role="cell" data-l="MRP"><s aria-label="MRP">' + inr(it.mrp) + '</s></div>' +
+    '<div class="c-offer" role="cell" data-l="Offer price"><b>' + inr(it.offer) + '</b>' +
+      (pct(it) > 0 ? '<span class="sv">' + pct(it) + '% off</span>' : '') + tot + '</div>' +
+    '<div class="c-gst" role="cell"><span class="gst ' + it.gst + '">' + (it.gst === "incl" ? "Incl. GST" : "+" + SHOP.gstRate + "% GST") + '</span></div>' +
+    '<div class="c-act" role="cell"><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(itemMessage(it)) + '" aria-label="Request quote for ' + it.name.replace(/"/g, "") + ' on WhatsApp">' + svg("chat") + 'Quote on WhatsApp</a></div>' +
+  '</div>';
+}
+function tableHtml(rows) {
+  return '<div class="rate" role="table">' +
+    '<div role="rowgroup"><div class="hd" role="row">' +
+      '<div role="columnheader">Item / SKU</div><div role="columnheader">Unit</div><div role="columnheader">MRP</div>' +
+      '<div role="columnheader">Offer price</div><div role="columnheader">GST</div><div role="columnheader">Order</div>' +
+    '</div></div><div role="rowgroup">' + rows.map(rowHtml).join("") + '</div></div>';
+}
+function sorted(rows) {
+  const r = rows.slice();
+  if (state.sort === "low") r.sort((a, b) => a.offer - b.offer);
+  else if (state.sort === "high") r.sort((a, b) => b.offer - a.offer);
+  else if (state.sort === "off") r.sort((a, b) => pct(b) - pct(a));
+  else if (state.sort === "az") r.sort((a, b) => a.name.localeCompare(b.name));
+  return r;
+}
+function render() {
+  const rows = ITEMS.filter(it => matches(it));
+  let html = "";
+  if (!rows.length) {
+    html = '<div class="empty"><p><b>No items match.</b><br>Try a different word or clear the filters.</p>' +
+      '<button class="btn line" type="button" id="empty-reset">Clear filters</button></div>';
+  } else if (state.sort === "cat") {
+    CATS.forEach(c => {
+      const g = rows.filter(it => it.cat === c.id);
+      if (g.length) html += '<section class="group" aria-label="' + c.name + '"><h2>' + svg(c.icon) + c.name + ' <small>' + c.note + '</small></h2>' + tableHtml(g) + '</section>';
+    });
+  } else {
+    html = '<section class="group" aria-label="All items">' + tableHtml(sorted(rows)) + '</section>';
+  }
+  $("list").innerHTML = html;
+  $("count").textContent = rows.length + (rows.length === 1 ? " item" : " items");
+  const er = $("empty-reset"); if (er) er.onclick = resetAll;
+  renderChips();
+}
+function renderChips() {
+  const all = ITEMS.filter(it => matches(it, true)).length;
+  const mk = (id, name, icon, n) => '<button type="button" class="chip" data-cat="' + id + '" aria-pressed="' + (state.cat === id) + '">' +
+    svg(icon) + name + ' <span class="n">' + n + '</span></button>';
+  $("chips").innerHTML = mk("all", "All", "all", all) +
+    CATS.map(c => mk(c.id, c.name, c.icon, ITEMS.filter(it => it.cat === c.id && matches(it, true)).length)).join("");
+}
+function resetAll() {
+  state.q = ""; state.cat = "all"; state.gst = "all"; state.sort = "cat"; state.offers = false;
+  $("q").value = ""; $("f-gst").value = "all"; $("f-sort").value = "cat"; $("f-offers").checked = false;
+  render();
+}
+
+/* ---------- Contact links ---------- */
+function wireContacts() {
+  document.querySelectorAll("[data-call]").forEach(a => a.href = "tel:+" + SHOP.waNumber);
+  document.querySelectorAll("[data-phone-text]").forEach(s => s.textContent = SHOP.phoneDisplay);
+  document.querySelectorAll("[data-wa],[data-wa-general]").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  updateGeneralLinks();
+}
+function updateGeneralLinks() {
+  document.querySelectorAll("[data-wa],[data-wa-general]").forEach(a => a.href = waLink(generalMessage()));
+}
+
+/* ---------- Pin code check ---------- */
+function pinInfo(p) {
+  if (!p) return null;
+  if (!validPin(p)) return {c:"no", t:"Enter a valid 6-digit pin code.", d:"Indian pin codes have 6 digits and do not start with 0."};
+  if (SHOP.localPins.includes(p)) return {c:"ok", t:"Pickup and delivery available at " + p + ".", d:"Message us on WhatsApp to fix a slot. You can also walk in."};
+  if (/^(400|401|4106|4210|4212|4213|4214)/.test(p)) return {c:"mid", t:"Mumbai region: pickup on request.", d:"We may be able to collect from " + p + ". Charges and timing are confirmed on WhatsApp. Walk-in is always open."};
+  return {c:"no", t:"No regular pickup in " + p + ".", d:"We serve India only and mainly around Deonar, Mumbai. Ask us on WhatsApp if you want to courier garments within India."};
+}
+function showPin() {
+  const r = $("pin-result"), info = pinInfo(state.pin);
+  if (!info) { r.className = "result"; r.innerHTML = ""; return; }
+  r.className = "result show " + info.c;
+  r.innerHTML = info.t + "<span>" + info.d + "</span>";
+}
+function setPin(v, from) {
+  state.pin = v.replace(/\D/g, "").slice(0, 6);
+  if (from !== "pin") $("pin").value = state.pin;
+  if (from !== "q-pin") $("q-pin").value = state.pin;
+  showPin(); updateGeneralLinks(); updateEnquiry(); render();
+}
+
+/* ---------- Enquiry form ---------- */
+function formData() {
+  return {
+    name: $("q-name").value.trim(),
+    phone: $("q-phone").value.replace(/[\s-]/g, "").replace(/^(\+?91|0)/, ""),
+    pin: $("q-pin").value.trim(),
+    service: $("q-service").value,
+    mode: $("q-mode").value,
+    notes: $("q-notes").value.trim()
+  };
+}
+function enquiryMessage(d) {
+  return "Hello " + SHOP.name + ", I would like a quote.\n" +
+    "Name: " + (d.name || "-") + "\nMobile: " + (d.phone || "-") + "\nPin code: " + (d.pin || "-") + "\n" +
+    "Service: " + d.service + "\nMode: " + d.mode + "\nItems: " + (d.notes || "-");
+}
+function updateEnquiry() { $("enq-wa").href = waLink(enquiryMessage(formData())); }
+function validate() {
+  const d = formData();
+  const checks = [["w-name", d.name.length > 1], ["w-phone", /^[6-9]\d{9}$/.test(d.phone)], ["w-pin", validPin(d.pin)]];
+  let ok = true;
+  checks.forEach(([id, good]) => { $(id).classList.toggle("bad", !good); if (!good) ok = false; });
+  return ok;
+}
+
+/* ---------- Policies open from links ---------- */
+function openPolicy() {
+  const id = location.hash.slice(1);
+  const el = id && document.getElementById(id);
+  if (el && el.matches("details.pol")) { el.open = true; el.scrollIntoView({block:"start"}); }
+}
+
+/* ---------- Events ---------- */
+$("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+$("f-gst").addEventListener("change", e => { state.gst = e.target.value; render(); });
+$("f-sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+$("f-offers").addEventListener("change", e => { state.offers = e.target.checked; render(); });
+$("reset").addEventListener("click", resetAll);
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  state.cat = b.dataset.cat; render();
+  const active = $("chips").querySelector('[aria-pressed="true"]'); if (active) active.scrollIntoView({inline:"nearest", block:"nearest"});
+});
+$("pin").addEventListener("input", e => setPin(e.target.value, "pin"));
+$("q-pin").addEventListener("input", e => setPin(e.target.value, "q-pin"));
+["q-name","q-phone","q-service","q-mode","q-notes"].forEach(id => {
+  $(id).addEventListener("input", updateEnquiry); $(id).addEventListener("change", updateEnquiry);
+});
+$("enq").addEventListener("submit", e => e.preventDefault());
+$("enq-wa").addEventListener("click", e => {
+  updateEnquiry();
+  if (!validate()) { e.preventDefault(); const bad = document.querySelector(".field.bad input"); if (bad) bad.focus(); }
+  else { $("enq-wa").target = "_blank"; $("enq-wa").rel = "noopener"; }
+});
+document.querySelectorAll("[data-open]").forEach(a => a.addEventListener("click", () => setTimeout(openPolicy, 0)));
+addEventListener("hashchange", openPolicy);
+
+/* ---------- Start ---------- */
+$("price-date").textContent = SHOP.priceDate;
+wireContacts();
+loadPrices();
+openPolicy();
+</script>
+</body>
+</html>
