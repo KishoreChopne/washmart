@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f2433">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2433'/%3E%3Cpath d='M16 12v-1a2.5 2.5 0 1 0-2.5-2.5M16 12l9 6.5a1 1 0 0 1-.6 1.8H7.6a1 1 0 0 1-.6-1.8z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Washmart price list</title>
-<meta name="claude:search" content="Mobile-first price list for Washmart, a dry clean and laundry shop in Deonar, Mumbai. Browse categories, search and filter items with unit, price and GST status in rupees, then request a quote on WhatsApp or call. Includes a pin code delivery check, enquiry form and policy links. Looks like a laundry rate card or catalogue, with no cart or checkout.">
+<meta name="claude:search" content="Mobile-first price list for Washmart, a dry clean and laundry shop in Deonar, Mumbai. Browse categories, search and filter items with unit, price in rupees, GST included, then request a quote on WhatsApp or call. Includes a pin code delivery check, enquiry form and policy links. Looks like a laundry rate card or catalogue, with no cart or checkout.">
 <style>
 /* Layout idea: sticky brand bar, compact intro, filter strip, category-grouped rate card (table on desktop, stacked cards on phones), then delivery check, enquiry form and legal footer. */
 :root{
@@ -92,7 +92,7 @@ h1{margin:0 0 6px;font-size:1.75rem;line-height:1.15;text-wrap:balance}
 .search{position:relative}
 .search input{width:100%;height:48px;padding:0 14px 0 44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
 .search .ico{position:absolute;left:13px;top:14px;color:var(--muted)}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filters{display:grid;grid-template-columns:1fr;gap:10px}
 .filters label{display:grid;gap:4px;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .filters select{height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:500;text-transform:none;letter-spacing:0;padding:0 10px}
 .check{display:flex!important;align-items:center;gap:10px;min-height:44px;text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important;color:var(--ink)!important}
@@ -117,24 +117,20 @@ h1{margin:0 0 6px;font-size:1.75rem;line-height:1.15;text-wrap:balance}
 .rate [role=row]{display:grid;gap:4px 10px;align-items:center}
 .rate .hd{display:none;background:var(--head);color:var(--head-ink);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .rate .hd [role=columnheader]{padding:10px 12px}
-.rate .it{padding:12px;border-top:2px solid var(--line);grid-template-columns:1fr 1fr;grid-template-areas:"item item" "unit mrp" "gst gst" "act act"}
+.rate .it{padding:12px;border-top:2px solid var(--line);grid-template-columns:1fr 1fr;grid-template-areas:"item item" "unit mrp" "act act"}
 .rate .it:first-child{border-top:0}
-.c-item{grid-area:item}.c-unit{grid-area:unit}.c-mrp{grid-area:mrp}.c-gst{grid-area:gst}.c-act{grid-area:act}
+.c-item{grid-area:item}.c-unit{grid-area:unit}.c-mrp{grid-area:mrp}.c-act{grid-area:act}
 .rate [data-l]::before{content:attr(data-l);display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.c-gst::before,.c-act::before,.c-item::before{display:none!important}
+.c-act::before,.c-item::before{display:none!important}
 .nm{display:block;font-weight:700;font-size:1.05rem;line-height:1.25}
 .sku{display:block;font:.78rem/1.4 var(--mono);color:var(--muted)}
 .c-unit{font-weight:600}
 .c-mrp b{display:block;font-size:1.4rem;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
-.c-mrp .tot{display:block;font-size:.75rem;color:var(--muted);font-weight:500}
-.gst{display:inline-block;padding:3px 9px;border-radius:6px;font-size:.78rem;font-weight:700;border:1.5px solid}
-.gst.incl{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
-.gst.excl{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
 .c-act .btn{width:100%;min-height:44px;padding:0 10px;font-size:.88rem}
 @media (min-width:760px){
   .rate .hd{display:grid}
-  .rate [role=row]{grid-template-columns:minmax(0,2.8fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.6fr);gap:10px}
-  .rate .it{padding:10px 12px;grid-template-areas:"item unit mrp gst act"}
+  .rate [role=row]{grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.8fr);gap:10px}
+  .rate .it{padding:10px 12px;grid-template-areas:"item unit mrp act"}
   .rate .it:nth-child(even){background:color-mix(in srgb,var(--accent-soft) 45%,var(--card))}
   .rate [data-l]::before{display:none}
   .c-act .btn{font-size:.82rem}
@@ -243,7 +239,7 @@ details.pol li{margin:5px 0}
     <div class="meta">
       <span>Rates effective <b id="price-date"></b></span>
       <span>Turnaround shown per item</span>
-      <span>No online payment. Pay at pickup or delivery.</span>
+      <span><b>Prices include GST.</b> No online payment. Pay at pickup or delivery.</span>
     </div>
   </div>
 
@@ -254,13 +250,6 @@ details.pol li{margin:5px 0}
       <input id="q" type="search" placeholder="Search shirt, saree, curtain, WM-DC-001" autocomplete="off" enterkeyhint="search">
     </div>
     <div class="filters">
-      <label for="f-gst">GST status
-        <select id="f-gst">
-          <option value="all">All items</option>
-          <option value="incl">GST inclusive</option>
-          <option value="excl">GST extra</option>
-        </select>
-      </label>
       <label for="f-sort">Sort by
         <select id="f-sort">
           <option value="cat">Category</option>
@@ -363,7 +352,7 @@ details.pol li{margin:5px 0}
       <div class="body">
         <ul>
           <li>All prices are in Indian rupees (₹). The price shown is per the unit listed.</li>
-          <li>"GST inclusive" means the price shown already includes GST. "GST extra" means GST at the stated rate is added to the bill.</li>
+          <li>Prices shown are final prices and already include GST. There is nothing extra to add at billing, except any extra work we agree with you first.</li>
           <li>Prices on this page are a guide. Heavy stains, embroidery, beadwork and special fabrics may cost more. We confirm before we start.</li>
           <li>This website is a price list only. There is no cart and no online payment.</li>
         </ul>
@@ -412,13 +401,13 @@ const SHOP = {
   waNumber: "918369630741",      // country code 91 + 10-digit number, no + or spaces
   phoneDisplay: "+91 83696 30741", 
   priceDate: "20 Dec 2026",
-  gstRate: 18,                    // percent, used for "GST extra" items
+  gstRate: 18,                    // percent, added to items marked "excl" in prices.csv
   // Pin codes where pickup and delivery run (placeholder list, confirm with the shop)
   localPins: ["400088","400043","400071","400074","400075","400089","400022","400077","400042"]
 };
 
 /* ---------- Catalogue: loaded from prices.csv ----------
-   Columns: category, sku, item, unit, mrp, offer, gst (incl | excl)   [the site shows the mrp column as the price; offer is not shown], turnaround, active (Y | N)
+   Columns: category, sku, item, unit, mrp, offer, gst (incl | excl)   [site shows mrp as the price, plus GST for "excl" rows; offer is not shown], turnaround, active (Y | N)
    Edit prices.csv in Excel or Google Sheets, or use admin.html for bulk changes. */
 const CAT_META = {            // optional icon and short note per category name
   "Wash & fold":{icon:"drop",note:"by weight"},
@@ -457,7 +446,7 @@ function buildCatalogue(text) {
     const cname = get(r, "category") || "Other";
     if (!seen.has(cname)) { const m = CAT_META[cname] || {}; seen.set(cname, {id:"c" + seen.size, name:cname, icon:m.icon || "star", note:m.note || ""}); }
     ITEMS.push({cat:seen.get(cname).id, sku:get(r, "sku"), name:get(r, "item"), unit:get(r, "unit"),
-      price:mrp, gst:/^e/i.test(get(r, "gst")) ? "excl" : "incl", tat:get(r, "turnaround")});
+      price:/^e/i.test(get(r, "gst")) ? withGst(mrp) : mrp, tat:get(r, "turnaround")});
   });
   CATS = [...seen.values()];
   Object.keys(catById).forEach(k => delete catById[k]);
@@ -483,20 +472,19 @@ async function loadPrices() {
 const $ = id => document.getElementById(id);
 const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 const withGst = n => Math.round(n * (1 + SHOP.gstRate / 100));
-const gstText = it => it.gst === "incl" ? "GST inclusive" : "plus " + SHOP.gstRate + "% GST (" + inr(withGst(it.price)) + " with GST)";
 const catById = {};
 const svg = id => '<svg class="ico" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
 const waLink = msg => "https://wa.me/" + SHOP.waNumber + "?text=" + encodeURIComponent(msg);
 const validPin = p => /^[1-9]\d{5}$/.test(p);
 
-const state = {q:"", cat:"all", gst:"all", sort:"cat", pin:""};
+const state = {q:"", cat:"all", sort:"cat", pin:""};
 
 function pinLine() { return validPin(state.pin) ? "\nMy pin code: " + state.pin : ""; }
 function itemMessage(it) {
   return "Hello " + SHOP.name + ", I would like a quote for:\n" +
     "• " + it.name + " (" + catById[it.cat].name + ")\n" +
     "• SKU: " + it.sku + "\n• Unit: " + it.unit + "\n" +
-    "• Price: " + inr(it.price) + " (" + gstText(it) + ")" + pinLine() +
+    "• Price: " + inr(it.price) + " (final price, GST included)" + pinLine() +
     "\nPlease confirm pickup or delivery and timing.";
 }
 function generalMessage() {
@@ -506,7 +494,6 @@ function generalMessage() {
 /* ---------- Render ---------- */
 function matches(it, ignoreCat) {
   if (!ignoreCat && state.cat !== "all" && it.cat !== state.cat) return false;
-  if (state.gst !== "all" && it.gst !== state.gst) return false;
   const q = state.q.trim().toLowerCase();
   if (q) {
     const hay = (it.name + " " + it.sku + " " + it.unit + " " + catById[it.cat].name).toLowerCase();
@@ -515,12 +502,10 @@ function matches(it, ignoreCat) {
   return true;
 }
 function rowHtml(it) {
-  const tot = it.gst === "excl" ? '<span class="tot">' + inr(withGst(it.price)) + ' with ' + SHOP.gstRate + '% GST</span>' : "";
   return '<div class="it" role="row">' +
     '<div class="c-item" role="cell"><span class="nm">' + it.name + '</span><span class="sku">' + it.sku + ' · ' + it.tat + '</span></div>' +
     '<div class="c-unit" role="cell" data-l="Unit">' + it.unit + '</div>' +
-    '<div class="c-mrp" role="cell" data-l="Price"><b>' + inr(it.price) + '</b>' + tot + '</div>' +
-    '<div class="c-gst" role="cell"><span class="gst ' + it.gst + '">' + (it.gst === "incl" ? "Incl. GST" : "+" + SHOP.gstRate + "% GST") + '</span></div>' +
+    '<div class="c-mrp" role="cell" data-l="Price"><b>' + inr(it.price) + '</b></div>' +
     '<div class="c-act" role="cell"><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(itemMessage(it)) + '" aria-label="Request quote for ' + it.name.replace(/"/g, "") + ' on WhatsApp">' + svg("chat") + 'Quote on WhatsApp</a></div>' +
   '</div>';
 }
@@ -528,7 +513,7 @@ function tableHtml(rows) {
   return '<div class="rate" role="table">' +
     '<div role="rowgroup"><div class="hd" role="row">' +
       '<div role="columnheader">Item / SKU</div><div role="columnheader">Unit</div><div role="columnheader">Price</div>' +
-      '<div role="columnheader">GST</div><div role="columnheader">Order</div>' +
+      '<div role="columnheader">Order</div>' +
     '</div></div><div role="rowgroup">' + rows.map(rowHtml).join("") + '</div></div>';
 }
 function sorted(rows) {
@@ -565,8 +550,8 @@ function renderChips() {
     CATS.map(c => mk(c.id, c.name, c.icon, ITEMS.filter(it => it.cat === c.id && matches(it, true)).length)).join("");
 }
 function resetAll() {
-  state.q = ""; state.cat = "all"; state.gst = "all"; state.sort = "cat";
-  $("q").value = ""; $("f-gst").value = "all"; $("f-sort").value = "cat";
+  state.q = ""; state.cat = "all"; state.sort = "cat";
+  $("q").value = ""; $("f-sort").value = "cat";
   render();
 }
 
@@ -636,7 +621,6 @@ function openPolicy() {
 
 /* ---------- Events ---------- */
 $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
-$("f-gst").addEventListener("change", e => { state.gst = e.target.value; render(); });
 $("f-sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
 $("reset").addEventListener("click", resetAll);
 $("chips").addEventListener("click", e => {

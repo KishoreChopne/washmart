@@ -20,7 +20,7 @@ Also replace the yellow placeholders: GSTIN, legal name, address, shop hours, pr
 
 You can also edit `prices.csv` directly in Excel or Google Sheets (File > Download > CSV).
 Columns: category, sku, item, unit, mrp, offer, gst (incl or excl), turnaround, active (Y or N).
-The site shows the `mrp` column as the price. The `offer` column is kept in the file but not shown.
+The site shows the `mrp` column as the final price. Rows marked `excl` in the `gst` column get GST added on top (rate set in `SHOP.gstRate`), so customers always see one GST-inclusive price. The `offer` column is kept in the file but not shown.
 A new category name creates a new section automatically.
 
 ## Free hosting (any one of these)
