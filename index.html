@@ -816,6 +816,7 @@ function initCart() {
   ["c-mode","c-name","c-phone","c-addr","c-date","c-slot","c-notes"].forEach(id => { $(id).addEventListener("input", cartLink); $(id).addEventListener("change", cartLink); });
   $("c-pin").addEventListener("input", e => { setPin(e.target.value, "c-pin"); cartLink(); });
   $("c-send").addEventListener("click", e => { cartLink(); if (!cartValid()) e.preventDefault(); });
+  $("cart").addEventListener("input", e => { const f = e.target.closest(".field"); if (f) f.classList.remove("bad"); });
 }
 
 /* ---------- Start ---------- */
