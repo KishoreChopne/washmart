@@ -125,6 +125,7 @@ h1{margin:0 0 6px;font-size:1.75rem;line-height:1.15;text-wrap:balance}
 .nm{display:block;font-weight:700;font-size:1.05rem;line-height:1.25}
 .sku{display:block;font:.78rem/1.4 var(--mono);color:var(--muted)}
 .c-unit{font-weight:600}
+.c-mrp b.rq{font-size:1rem!important}
 .c-mrp b{display:block;font-size:1.4rem;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
 .c-act .btn{width:100%;min-height:44px;padding:0 10px;font-size:.88rem}
 @media (min-width:760px){
@@ -235,11 +236,10 @@ details.pol li{margin:5px 0}
 <main class="wrap">
   <div class="intro">
     <h1>Washmart price list</h1>
-    <p>Rates for dry cleaning, laundry, steam press, household items and shoes. Pick an item and tap the WhatsApp button to ask for a quote. We confirm the final bill after we see the garment.</p>
+    <p>Rates for dry cleaning, ironing, household items, sofa and shoe cleaning. Pick an item and tap the WhatsApp button to ask for a quote. We confirm the final bill after we see the garment.</p>
     <div class="meta">
       <span>Rates effective <b id="price-date"></b></span>
-      <span>Turnaround shown per item</span>
-      <span><b>Prices include GST.</b> No online payment. Pay at pickup or delivery.</span>
+            <span><b>Prices include GST.</b> No online payment. Pay at pickup or delivery.</span>
     </div>
   </div>
 
@@ -412,6 +412,9 @@ const SHOP = {
 const CAT_META = {            // optional icon and short note per category name
   "Wash & fold":{icon:"drop",note:"by weight"},
   "Dry clean - Men":{icon:"hanger",note:"per piece"},
+  "Ironing":{icon:"iron",note:"press only"},
+  "Sofa & chair cleaning":{icon:"home",note:"by seat size"},
+  "Shoes cleaning":{icon:"shoe",note:"per pair"},
   "Dry clean - Women":{icon:"hanger",note:"per piece"},
   "Household":{icon:"home",note:"bedding, curtains, covers"},
   "Steam press":{icon:"iron",note:"press only"},
@@ -441,12 +444,12 @@ function buildCatalogue(text) {
   const seen = new Map(); ITEMS = [];
   rows.forEach(r => {
     const mrp = parseFloat(get(r, "mrp"));
-    if (!get(r, "item") || !(mrp >= 0)) return;
+    if (!get(r, "item")) return;
     if (/^n/i.test(get(r, "active"))) return;
     const cname = get(r, "category") || "Other";
     if (!seen.has(cname)) { const m = CAT_META[cname] || {}; seen.set(cname, {id:"c" + seen.size, name:cname, icon:m.icon || "star", note:m.note || ""}); }
     ITEMS.push({cat:seen.get(cname).id, sku:get(r, "sku"), name:get(r, "item"), unit:get(r, "unit"),
-      price:/^e/i.test(get(r, "gst")) ? withGst(mrp) : mrp, tat:get(r, "turnaround")});
+      price:isNaN(mrp) ? null : (/^e/i.test(get(r, "gst")) ? withGst(mrp) : mrp), tat:get(r, "turnaround")});
   });
   CATS = [...seen.values()];
   Object.keys(catById).forEach(k => delete catById[k]);
@@ -484,7 +487,7 @@ function itemMessage(it) {
   return "Hello " + SHOP.name + ", I would like a quote for:\n" +
     "• " + it.name + " (" + catById[it.cat].name + ")\n" +
     "• SKU: " + it.sku + "\n• Unit: " + it.unit + "\n" +
-    "• Price: " + inr(it.price) + " (final price, GST included)" + pinLine() +
+    "• Price: " + (it.price == null ? "please quote" : inr(it.price) + " (final price, GST included)") + pinLine() +
     "\nPlease confirm pickup or delivery and timing.";
 }
 function generalMessage() {
@@ -503,9 +506,9 @@ function matches(it, ignoreCat) {
 }
 function rowHtml(it) {
   return '<div class="it" role="row">' +
-    '<div class="c-item" role="cell"><span class="nm">' + it.name + '</span><span class="sku">' + it.sku + ' · ' + it.tat + '</span></div>' +
+    '<div class="c-item" role="cell"><span class="nm">' + it.name + '</span><span class="sku">' + it.sku + (it.tat ? ' · ' + it.tat : '') + '</span></div>' +
     '<div class="c-unit" role="cell" data-l="Unit">' + it.unit + '</div>' +
-    '<div class="c-mrp" role="cell" data-l="Price"><b>' + inr(it.price) + '</b></div>' +
+    '<div class="c-mrp" role="cell" data-l="Price">' + (it.price == null ? '<b class="rq">On request</b>' : '<b>' + inr(it.price) + '</b>') + '</div>' +
     '<div class="c-act" role="cell"><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(itemMessage(it)) + '" aria-label="Request quote for ' + it.name.replace(/"/g, "") + ' on WhatsApp">' + svg("chat") + 'Quote on WhatsApp</a></div>' +
   '</div>';
 }
@@ -518,8 +521,8 @@ function tableHtml(rows) {
 }
 function sorted(rows) {
   const r = rows.slice();
-  if (state.sort === "low") r.sort((a, b) => a.price - b.price);
-  else if (state.sort === "high") r.sort((a, b) => b.price - a.price);
+  if (state.sort === "low") r.sort((a, b) => (a.price ?? 1e9) - (b.price ?? 1e9));
+  else if (state.sort === "high") r.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
   else if (state.sort === "az") r.sort((a, b) => a.name.localeCompare(b.name));
   return r;
 }

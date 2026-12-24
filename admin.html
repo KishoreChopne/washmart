@@ -59,11 +59,8 @@ tr.off td{opacity:.5}
       </label>
       <label for="b-action">Change
         <select id="b-action">
-          <option value="offer-pct">Offer price by %</option>
-          <option value="mrp-pct">MRP by %</option>
-          <option value="both-pct">MRP and offer price by %</option>
-          <option value="discount">Set offer price as % off MRP</option>
-          <option value="offer-amt">Offer price by ₹ amount</option>
+          <option value="pct">Price by %</option>
+          <option value="amt">Price by ₹ amount</option>
         </select>
       </label>
       <label for="b-val">Value (use minus to decrease)<input id="b-val" type="number" step="any" value="5" inputmode="decimal"></label>
@@ -72,7 +69,7 @@ tr.off td{opacity:.5}
       </label>
       <button id="apply" type="button">Apply to rows</button>
     </div>
-    <p class="note" style="margin-top:10px">Example: choose "Offer price by %" and enter 10 to raise every offer price in the chosen category by 10%. Changed cells turn yellow. Nothing is final until you download.</p>
+    <p class="note" style="margin-top:10px">Example: choose "Price by %" and enter 10 to raise every price in the chosen category by 10%. Changed cells turn yellow. Nothing is final until you download.</p>
   </div>
 
   <div class="card" id="editor" hidden>
@@ -83,7 +80,7 @@ tr.off td{opacity:.5}
       <button id="dl" type="button">Download prices.csv</button>
     </div>
     <div class="tablewrap"><table>
-      <thead><tr><th>Category</th><th>SKU</th><th>Item</th><th>Unit</th><th>MRP ₹</th><th>Offer ₹</th><th>GST</th><th>Shown</th></tr></thead>
+      <thead><tr><th>Category</th><th>SKU</th><th>Item</th><th>Unit</th><th>Price ₹ (GST incl.)</th><th>Shown</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p class="note" style="margin-top:10px">To add a new item, add a row in Excel or Google Sheets using the same column order. Untick "Shown" to hide an item without deleting it.</p>
@@ -138,16 +135,12 @@ function draw() {
       const td = document.createElement("td"); td.className = "num" + (r[k] !== o[k] ? " chg" : "");
       const inp = document.createElement("input"); inp.type = "number"; inp.step = "any"; inp.min = "0"; inp.inputMode = "decimal"; inp.value = r[k];
       inp.setAttribute("aria-label", k + " for " + r.item);
-      inp.onchange = () => { r[k] = inp.value; draw(); };
+      inp.onchange = () => { r[k] = inp.value; r.offer = inp.value; draw(); };
       td.append(inp);
-      if (+r.offer > +r.mrp) { const w = document.createElement("div"); w.className = "warn"; w.textContent = "Offer above MRP"; td.append(w); }
+      if (r.mrp === "") { const w = document.createElement("div"); w.className = "warn"; w.textContent = "On request"; td.append(w); }
       return td;
     };
-    tr.append(num("mrp"), num("offer"));
-    const g = document.createElement("td"); g.className = r.gst !== o.gst ? "chg" : "";
-    const sel = document.createElement("select"); sel.setAttribute("aria-label", "GST for " + r.item);
-    sel.innerHTML = '<option value="incl">Incl.</option><option value="excl">Extra</option>'; sel.value = /^e/i.test(r.gst) ? "excl" : "incl";
-    sel.onchange = () => { r.gst = sel.value; draw(); }; g.append(sel); tr.append(g);
+    tr.append(num("mrp"));
     const a = document.createElement("td"); a.className = r.active !== o.active ? "chg" : "";
     const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !/^n/i.test(r.active); cb.style.cssText = "width:24px;min-height:24px";
     cb.setAttribute("aria-label", "Show " + r.item);
@@ -163,20 +156,15 @@ function apply() {
   let n = 0;
   data.forEach(r => {
     if (scope !== "*" && r.category !== scope) return;
-    let mrp = +r.mrp, off = +r.offer;
-    if (act === "offer-pct") off *= 1 + v / 100;
-    else if (act === "mrp-pct") mrp *= 1 + v / 100;
-    else if (act === "both-pct") { mrp *= 1 + v / 100; off *= 1 + v / 100; }
-    else if (act === "discount") off = mrp * (1 - v / 100);
-    else if (act === "offer-amt") off += v;
-    r.mrp = String(Math.max(0, roundTo(mrp, step))); r.offer = String(Math.max(0, roundTo(off, step))); n++;
+    if (r.mrp === "") return;
+    let mrp = +r.mrp;
+    if (act === "pct") mrp *= 1 + v / 100; else mrp += v;
+    r.mrp = String(Math.max(0, roundTo(mrp, step))); r.offer = r.mrp; n++;
   });
   $("status").textContent = "Changed " + n + " rows. Review the yellow cells, then download.";
   draw();
 }
 function download() {
-  const bad = data.filter(r => +r.offer > +r.mrp).length;
-  if (bad && !confirm(bad + " rows have an offer price above MRP. Download anyway?")) return;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([toCSV()], {type:"text/csv;charset=utf-8"}));
   a.download = "prices.csv"; document.body.append(a); a.click(); a.remove();

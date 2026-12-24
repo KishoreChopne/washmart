@@ -1,46 +1,225 @@
 category,sku,item,unit,mrp,offer,gst,turnaround,active
-Wash & fold,WM-WF-001,"Wash & fold, everyday wear",per kg,129,69,incl,48 hrs,Y
-Wash & fold,WM-WF-002,"Wash & iron, everyday wear",per kg,119,99,incl,48 hrs,Y
-Wash & fold,WM-WF-003,"Premium wash, delicates",per kg,170,139,incl,72 hrs,Y
-Wash & fold,WM-WF-004,Whites wash and brighten,per kg,140,119,incl,48 hrs,Y
-Dry clean - Men,WM-DM-001,Shirt / T-shirt,per piece,120,99,incl,3 days,Y
-Dry clean - Men,WM-DM-002,Trousers / Jeans,per piece,140,119,incl,3 days,Y
-Dry clean - Men,WM-DM-003,Kurta / Pyjama set,per set,260,219,incl,3 days,Y
-Dry clean - Men,WM-DM-004,Blazer / Jacket,per piece,280,239,incl,4 days,Y
-Dry clean - Men,WM-DM-005,"Suit, 2 piece",per set,450,399,incl,4 days,Y
-Dry clean - Men,WM-DM-006,Sherwani,per piece,750,649,excl,5 days,Y
-Dry clean - Men,WM-DM-007,Sweater / Cardigan,per piece,190,159,incl,4 days,Y
-Dry clean - Men,WM-DM-008,Overcoat / Long coat,per piece,500,429,incl,5 days,Y
-Dry clean - Women,WM-DW-001,"Saree, plain / cotton",per piece,250,199,incl,4 days,Y
-Dry clean - Women,WM-DW-002,"Saree, silk / heavy work",per piece,420,349,incl,5 days,Y
-Dry clean - Women,WM-DW-003,"Salwar suit, 3 piece",per set,330,279,incl,4 days,Y
-Dry clean - Women,WM-DW-004,Dress / Gown,per piece,420,359,incl,4 days,Y
-Dry clean - Women,WM-DW-005,Blouse,per piece,100,79,incl,3 days,Y
-Dry clean - Women,WM-DW-006,Dupatta / Stole,per piece,100,79,incl,3 days,Y
-Dry clean - Women,WM-DW-007,"Lehenga, 3 piece",per set,950,799,excl,6 days,Y
-Household,WM-HH-001,"Bedsheet, single",per piece,140,119,incl,3 days,Y
-Household,WM-HH-002,"Bedsheet, double",per piece,200,169,incl,3 days,Y
-Household,WM-HH-003,Pillow cover,per piece,40,30,incl,3 days,Y
-Household,WM-HH-004,"Towel, bath",per piece,70,55,incl,3 days,Y
-Household,WM-HH-005,"Curtain, per panel",per panel,240,199,incl,5 days,Y
-Household,WM-HH-006,"Blanket, single",per piece,300,259,incl,5 days,Y
-Household,WM-HH-007,"Quilt / Razai, double",per piece,450,389,incl,5 days,Y
-Household,WM-HH-008,Sofa cover,per piece,260,219,incl,5 days,Y
-Household,WM-HH-009,Carpet / Rug cleaning,per sq ft,32,25,excl,7 days,Y
-Steam press,WM-SP-001,Shirt / Trouser press,per piece,25,18,incl,24 hrs,Y
-Steam press,WM-SP-002,Kurta press,per piece,30,22,incl,24 hrs,Y
-Steam press,WM-SP-003,Saree press and fold,per piece,90,69,incl,24 hrs,Y
-Steam press,WM-SP-004,Suit / Blazer press,per piece,130,99,incl,24 hrs,Y
-Shoes & bags,WM-SB-001,"Sports shoes, deep clean",per pair,450,399,incl,4 days,Y
-Shoes & bags,WM-SB-002,"Leather shoes, clean and polish",per pair,520,449,incl,4 days,Y
-Shoes & bags,WM-SB-003,Sandals / Slippers,per pair,200,159,incl,3 days,Y
-Shoes & bags,WM-SB-004,"Handbag, small",per piece,600,499,incl,5 days,Y
-Shoes & bags,WM-SB-005,Backpack / Laptop bag,per piece,420,349,incl,5 days,Y
-Specialty & bridal,WM-SX-001,Leather / Suede jacket,per piece,1300,1099,excl,7 days,Y
-Specialty & bridal,WM-SX-002,Woollen shawl,per piece,260,209,incl,4 days,Y
-Specialty & bridal,WM-SX-003,Pashmina / Silk scarf,per piece,380,319,incl,5 days,Y
-Specialty & bridal,WM-SX-004,Bridal lehenga / Wedding gown,per piece,2400,1999,excl,8 days,Y
-Specialty & bridal,WM-SX-005,Stain removal add-on,per spot,150,99,incl,with service,Y
-Express,WM-EX-001,Express wash & fold,per kg,170,149,incl,24 hrs,Y
-Express,WM-EX-002,Same-day dry clean add-on,per order,150,119,incl,same day,Y
-Express,WM-EX-003,Express steam press,per piece,45,35,incl,6 hrs,Y
+Dry clean - Men,WM-DM-001,T-Shirt,per piece,115,115,incl,,Y
+Dry clean - Men,WM-DM-002,Shirt-Fancy,per piece,130,130,incl,,Y
+Dry clean - Men,WM-DM-003,Shirt-Silk,per piece,130,130,incl,,Y
+Dry clean - Men,WM-DM-004,Shirt-Normal,per piece,115,115,incl,,Y
+Dry clean - Men,WM-DM-005,Pant,per piece,118,118,incl,,Y
+Dry clean - Men,WM-DM-006,Trouser,per piece,118,118,incl,,Y
+Dry clean - Men,WM-DM-007,Pajama,per piece,90,90,incl,,Y
+Dry clean - Men,WM-DM-008,Pyjama with work,per piece,118,118,incl,,Y
+Dry clean - Men,WM-DM-009,Shorts,per piece,70,70,incl,,Y
+Dry clean - Men,WM-DM-010,Track Pant,per piece,90,90,incl,,Y
+Dry clean - Men,WM-DM-011,Jeans,per piece,130,130,incl,,Y
+Dry clean - Men,WM-DM-012,Capri-3/4th,per piece,70,70,incl,,Y
+Dry clean - Men,WM-DM-013,Jacket-Leather,per piece,599,599,incl,,Y
+Dry clean - Men,WM-DM-014,Jacket-Normal,per piece,343,343,incl,,Y
+Dry clean - Men,WM-DM-015,Jacket-long,per piece,460,460,incl,,Y
+Dry clean - Men,WM-DM-016,Blazer,per piece,343,343,incl,,Y
+Dry clean - Men,WM-DM-017,Waist Coat,per piece,235,235,incl,,Y
+Dry clean - Men,WM-DM-018,OverCoat,per piece,413,413,incl,,Y
+Dry clean - Men,WM-DM-019,Sweater/Cardigan,per piece,236,236,incl,,Y
+Dry clean - Men,WM-DM-020,Sweatshirt,per piece,236,236,incl,,Y
+Dry clean - Men,WM-DM-021,Pullover,per piece,236,236,incl,,Y
+Dry clean - Men,WM-DM-022,Kurta-Silk,per piece,274,274,incl,,Y
+Dry clean - Men,WM-DM-023,Kurta-Work,per piece,353,353,incl,,Y
+Dry clean - Men,WM-DM-024,Kurta-Plain,per piece,235,235,incl,,Y
+Dry clean - Men,WM-DM-025,Kurta-Embroidered,per piece,274,274,incl,,Y
+Dry clean - Men,WM-DM-026,Sherwani-Light,per piece,400,400,incl,,Y
+Dry clean - Men,WM-DM-027,Sherwani-Medium,per piece,510,510,incl,,Y
+Dry clean - Men,WM-DM-028,Sherwani-Heavy,per piece,580,580,incl,,Y
+Dry clean - Men,WM-DM-029,Safari-Shirt,per piece,160,160,incl,,Y
+Dry clean - Men,WM-DM-030,Safari-Pant,per piece,118,118,incl,,Y
+Dry clean - Men,WM-DM-031,Boxer/Underpant,per piece,35,35,incl,,Y
+Dry clean - Men,WM-DM-032,Vest,per piece,35,35,incl,,Y
+Dry clean - Men,WM-DM-033,Swimming Trunk,per piece,50,50,incl,,Y
+Dry clean - Men,WM-DM-034,Hoodie/Woolen sweater,per piece,225,225,incl,,Y
+Dry clean - Men,WM-DM-035,Pancha-Silk,per piece,118,118,incl,,Y
+Dry clean - Men,WM-DM-036,Pancha-Normal,per piece,94,94,incl,,Y
+Dry clean - Men,WM-DM-037,Lungi-Silk,per piece,130,130,incl,,Y
+Dry clean - Men,WM-DM-038,Lungi-Normal,per piece,118,118,incl,,Y
+Dry clean - Men,WM-DM-039,Dhoti-Silk,per piece,130,130,incl,,Y
+Dry clean - Men,WM-DM-040,Dhoti-Normal,per piece,118,118,incl,,Y
+Dry clean - Men,WM-DM-041,Tuxedo,per piece,354,354,incl,,Y
+Dry clean - Men,WM-DM-042,Tie,per piece,46,46,incl,,Y
+Dry clean - Men,WM-DM-043,Sweatshirt with Hood,per piece,236,236,incl,,Y
+Dry clean - Men,WM-DM-044,Chef Coat,per piece,118,118,incl,,Y
+Dry clean - Men,WM-DM-045,Jacket with Hood,per piece,295,295,incl,,Y
+Dry clean - Women,WM-DW-001,Top,per piece,115,115,incl,,Y
+Dry clean - Women,WM-DW-002,T-Shirt,per piece,115,115,incl,,Y
+Dry clean - Women,WM-DW-003,Shirt-Fancy,per piece,130,130,incl,,Y
+Dry clean - Women,WM-DW-004,Shirt-Silk,per piece,130,130,incl,,Y
+Dry clean - Women,WM-DW-005,Shirt-Normal,per piece,115,115,incl,,Y
+Dry clean - Women,WM-DW-006,Jeans/Denim,per piece,130,130,incl,,Y
+Dry clean - Women,WM-DW-007,Trouser/Pants,per piece,118,118,incl,,Y
+Dry clean - Women,WM-DW-008,Shorts,per piece,70,70,incl,,Y
+Dry clean - Women,WM-DW-009,Track pants,per piece,90,90,incl,,Y
+Dry clean - Women,WM-DW-010,Capri-3/4th,per piece,70,70,incl,,Y
+Dry clean - Women,WM-DW-011,Legging,per piece,90,90,incl,,Y
+Dry clean - Women,WM-DW-012,Pajama,per piece,90,90,incl,,Y
+Dry clean - Women,WM-DW-013,Pyjama with work,per piece,118,118,incl,,Y
+Dry clean - Women,WM-DW-014,Slack/Stocking,per piece,90,90,incl,,Y
+Dry clean - Women,WM-DW-015,Jumpsuit,per piece,295,295,incl,,Y
+Dry clean - Women,WM-DW-016,Anarkali-plain,per piece,295,295,incl,,Y
+Dry clean - Women,WM-DW-017,Anarkali with work,per piece,413,413,incl,,Y
+Dry clean - Women,WM-DW-018,Evening Gown,per piece,539,539,incl,,Y
+Dry clean - Women,WM-DW-019,Long Dress,per piece,340,340,incl,,Y
+Dry clean - Women,WM-DW-020,Short Dress Knee Length,per piece,260,260,incl,,Y
+Dry clean - Women,WM-DW-021,Short Dress Knee Length-Fancy,per piece,299,299,incl,,Y
+Dry clean - Women,WM-DW-022,Tunics-Fancy,per piece,294,294,incl,,Y
+Dry clean - Women,WM-DW-023,Tunics-Simple,per piece,235,235,incl,,Y
+Dry clean - Women,WM-DW-024,Blazer,per piece,343,343,incl,,Y
+Dry clean - Women,WM-DW-025,Jacket-Long,per piece,460,460,incl,,Y
+Dry clean - Women,WM-DW-026,Jacket-Leather,per piece,599,599,incl,,Y
+Dry clean - Women,WM-DW-027,Jacket-Normal,per piece,343,343,incl,,Y
+Dry clean - Women,WM-DW-028,OverCoat,per piece,413,413,incl,,Y
+Dry clean - Women,WM-DW-029,Sweater/Cardigan,per piece,236,236,incl,,Y
+Dry clean - Women,WM-DW-030,Pullover/Sweatshirt,per piece,236,236,incl,,Y
+Dry clean - Women,WM-DW-031,Ghagra-3 Lining,per 3 pcs,650,650,incl,,Y
+Dry clean - Women,WM-DW-032,Ghagra-2 Lining,per 2 pcs,499,499,incl,,Y
+Dry clean - Women,WM-DW-033,Ghagra-Single Lining,per piece,320,320,incl,,Y
+Dry clean - Women,WM-DW-034,Lehenga-3 Lining,per 3 pcs,650,650,incl,,Y
+Dry clean - Women,WM-DW-035,Lehenga-2 Lining,per 2 pcs,500,500,incl,,Y
+Dry clean - Women,WM-DW-036,Lehenga-Single Lining,per piece,320,320,incl,,Y
+Dry clean - Women,WM-DW-037,Ghagra Top-Fancy/Heavy Work,per piece,304,304,incl,,Y
+Dry clean - Women,WM-DW-038,Ghagra Top-Silk Plain,per piece,236,236,incl,,Y
+Dry clean - Women,WM-DW-039,Ghagra Top-Plain,per piece,177,177,incl,,Y
+Dry clean - Women,WM-DW-040,Blouse-Fancy/Heavy Work,per piece,284,284,incl,,Y
+Dry clean - Women,WM-DW-041,Blouse-Silk,per piece,230,230,incl,,Y
+Dry clean - Women,WM-DW-042,Blouse-Plain,per piece,115,115,incl,,Y
+Dry clean - Women,WM-DW-043,Saree-Heavy Embroidery/Stone,per piece,500,500,incl,,Y
+Dry clean - Women,WM-DW-044,Saree-Light Embroidery/Stone,per piece,413,413,incl,,Y
+Dry clean - Women,WM-DW-045,Saree-Silk,per piece,400,400,incl,,Y
+Dry clean - Women,WM-DW-046,Saree-Designer,per piece,500,500,incl,,Y
+Dry clean - Women,WM-DW-047,Saree-Pattu,per piece,550,550,incl,,Y
+Dry clean - Women,WM-DW-048,Saree-Plain/Cotton,per piece,255,255,incl,,Y
+Dry clean - Women,WM-DW-049,Saree-Chiffon,per piece,300,300,incl,,Y
+Dry clean - Women,WM-DW-050,Patiala-Fancy,per piece,140,140,incl,,Y
+Dry clean - Women,WM-DW-051,Patiala-Plain,per piece,113,113,incl,,Y
+Dry clean - Women,WM-DW-052,Palazo-Fancy,per piece,140,140,incl,,Y
+Dry clean - Women,WM-DW-053,Palazo-Plain,per piece,115,115,incl,,Y
+Dry clean - Women,WM-DW-054,Dupatta-Heavy,per piece,142,142,incl,,Y
+Dry clean - Women,WM-DW-055,Dupatta-Silk,per piece,115,115,incl,,Y
+Dry clean - Women,WM-DW-056,Dupatta-Plain,per piece,90,90,incl,,Y
+Dry clean - Women,WM-DW-057,Dupatta-Embroidered,per piece,118,118,incl,,Y
+Dry clean - Women,WM-DW-058,Kurta-Work,per piece,353,353,incl,,Y
+Dry clean - Women,WM-DW-059,Kurta-Silk,per piece,274,274,incl,,Y
+Dry clean - Women,WM-DW-060,Kurta-Plain,per piece,235,235,incl,,Y
+Dry clean - Women,WM-DW-061,Kurta-Embroidered,per piece,274,274,incl,,Y
+Dry clean - Women,WM-DW-062,Skirt-Long,per piece,210,210,incl,,Y
+Dry clean - Women,WM-DW-063,Skirt-Medium,per piece,170,170,incl,,Y
+Dry clean - Women,WM-DW-064,Skirt-Short/Mini,per piece,115,115,incl,,Y
+Dry clean - Women,WM-DW-065,Petticoat,per piece,70,70,incl,,Y
+Dry clean - Women,WM-DW-066,Night Wear,per piece,118,118,incl,,Y
+Dry clean - Women,WM-DW-067,Bikini,per piece,71,71,incl,,Y
+Dry clean - Women,WM-DW-068,Swimwear,per piece,71,71,incl,,Y
+Dry clean - Women,WM-DW-069,Scarf,per piece,59,59,incl,,Y
+Dry clean - Women,WM-DW-070,Shawl,per piece,212,212,incl,,Y
+Ironing,WM-IR-001,Salwar/Palazo-Medium,per piece,24,24,incl,,Y
+Ironing,WM-IR-002,Kurta Heavy,per piece,55,55,incl,,Y
+Ironing,WM-IR-003,Top,per piece,22,22,incl,,Y
+Ironing,WM-IR-004,Handkerchief,per piece,6,6,incl,,Y
+Ironing,WM-IR-005,Petticoat-Medium/Fancy,per piece,35,35,incl,,Y
+Ironing,WM-IR-006,Kurta Plain-Long,per piece,24,24,incl,,Y
+Ironing,WM-IR-007,Kurti Plain-Short,per piece,18,18,incl,,Y
+Ironing,WM-IR-008,Blouse-delicate,per piece,35,35,incl,,Y
+Ironing,WM-IR-009,Blouse Heavy,per piece,47,47,incl,,Y
+Ironing,WM-IR-010,Blouse-Silk,per piece,40,40,incl,,Y
+Ironing,WM-IR-011,Blouse-Plain,per piece,18,18,incl,,Y
+Ironing,WM-IR-012,Shirt Woolen,per piece,30,30,incl,,Y
+Ironing,WM-IR-013,Shirt Silk,per piece,30,30,incl,,Y
+Ironing,WM-IR-014,Pyjama,per piece,18,18,incl,,Y
+Ironing,WM-IR-015,Kurta-delicate,per piece,47,47,incl,,Y
+Ironing,WM-IR-016,Kurta-heavy,per piece,70,70,incl,,Y
+Ironing,WM-IR-017,Kurta-very heavy,per piece,94,94,incl,,Y
+Ironing,WM-IR-018,Dupatta-plain,per piece,18,18,incl,,Y
+Ironing,WM-IR-019,Dupatta-delicate,per piece,30,30,incl,,Y
+Ironing,WM-IR-020,Dupatta-heavy,per piece,40,40,incl,,Y
+Ironing,WM-IR-021,Lehenga/Ghagra-Heavy,per piece,118,118,incl,,Y
+Ironing,WM-IR-022,Lehenga/Ghagra-Plain,per piece,70,70,incl,,Y
+Ironing,WM-IR-023,Petticoat-Plain,per piece,18,18,incl,,Y
+Ironing,WM-IR-024,Salwar/Palazo-Heavy,per piece,35,35,incl,,Y
+Ironing,WM-IR-025,Salwar/Palazo-Plain,per piece,24,24,incl,,Y
+Ironing,WM-IR-026,Waist Coat,per piece,35,35,incl,,Y
+Ironing,WM-IR-027,Blazer,per piece,70,70,incl,,Y
+Ironing,WM-IR-028,Sweat Shirt,per piece,47,47,incl,,Y
+Ironing,WM-IR-029,Safari Suit Pant,per piece,59,59,incl,,Y
+Ironing,WM-IR-030,Saree-plain,per piece,80,80,incl,,Y
+Ironing,WM-IR-031,Saree-silk,per piece,106,106,incl,,Y
+Ironing,WM-IR-032,Saree-silk with work,per piece,118,118,incl,,Y
+Ironing,WM-IR-033,Saree-delicate/designer,per piece,118,118,incl,,Y
+Ironing,WM-IR-034,Saree-Heavy,per piece,175,175,incl,,Y
+Ironing,WM-IR-035,Bed Sheet-Double,per piece,59,59,incl,,Y
+Ironing,WM-IR-036,Bed Sheet-Single,per piece,41,41,incl,,Y
+Ironing,WM-IR-037,Shirt,per piece,24,24,incl,,Y
+Ironing,WM-IR-038,T-Shirt,per piece,24,24,incl,,Y
+Ironing,WM-IR-039,Pant/Trouser,per piece,24,24,incl,,Y
+Ironing,WM-IR-040,Jeans,per piece,30,30,incl,,Y
+Ironing,WM-IR-041,Dress-short,per piece,40,40,incl,,Y
+Ironing,WM-IR-042,Dress-long,per piece,59,59,incl,,Y
+Ironing,WM-IR-043,Dress-heavy,per piece,70,70,incl,,Y
+Ironing,WM-IR-044,Pillow Cover,per piece,14,14,incl,,Y
+Ironing,WM-IR-045,Bridal Lehenga,per piece,,,incl,,Y
+Ironing,WM-IR-046,Bridal Lehenga Blouse,per piece,,,incl,,Y
+Household,WM-HH-001,Duvet-Double,per piece,225,225,incl,,Y
+Household,WM-HH-002,Duvet-Single,per piece,166,166,incl,,Y
+Household,WM-HH-003,Bedsheet-Double,per piece,300,300,incl,,Y
+Household,WM-HH-004,Bedsheet-Single,per piece,228,228,incl,,Y
+Household,WM-HH-005,Quilt-Double,per piece,539,539,incl,,Y
+Household,WM-HH-006,Quilt-Single,per piece,421,421,incl,,Y
+Household,WM-HH-007,Blanket Heavy-Double,per piece,539,539,incl,,Y
+Household,WM-HH-008,Blanket Heavy-Single,per piece,421,421,incl,,Y
+Household,WM-HH-009,Curtains Poly/Nylon/Sheer,per sq ft,10,10,incl,,Y
+Household,WM-HH-010,Curtains Silk/linings/Heavy,per sq ft,12,12,incl,,Y
+Household,WM-HH-011,Pillow/Cushion Cover,per piece,60,60,incl,,Y
+Household,WM-HH-012,Sofa Cover-Large,per piece,171,171,incl,,Y
+Household,WM-HH-013,Sofa Cover-Medium,per piece,120,120,incl,,Y
+Household,WM-HH-014,Sofa Cover-Small,per piece,85,85,incl,,Y
+Household,WM-HH-015,Towel,per piece,85,85,incl,,Y
+Household,WM-HH-016,Hand/Face Towel,per piece,24,24,incl,,Y
+Household,WM-HH-017,Bathrobe-Adult,per piece,199,199,incl,,Y
+Household,WM-HH-018,Bathrobe-Kids,per piece,129,129,incl,,Y
+Household,WM-HH-019,Handkerchief,per piece,26,26,incl,,Y
+Household,WM-HH-020,Chair Cover,per piece,53,53,incl,,Y
+Household,WM-HH-021,Mattress Cover,per piece,212,212,incl,,Y
+Household,WM-HH-022,Carpet,per sq ft,59,59,incl,,Y
+Household,WM-HH-023,Blinds-Large,per piece,900,900,incl,,Y
+Household,WM-HH-024,Blinds-Medium,per piece,680,680,incl,,Y
+Household,WM-HH-025,Blinds-Small,per piece,334,334,incl,,Y
+Household,WM-HH-026,Blanket Light Weight-Double,per piece,300,300,incl,,Y
+Household,WM-HH-027,Blanket Light Weight-Single,per piece,200,200,incl,,Y
+Household,WM-HH-028,Table Cloth-Large,per piece,107,107,incl,,Y
+Household,WM-HH-029,Table Cloth-Medium,per piece,80,80,incl,,Y
+Household,WM-HH-030,Table Cloth-Small,per piece,50,50,incl,,Y
+Household,WM-HH-031,Comforter-Double,per piece,539,539,incl,,Y
+Household,WM-HH-032,Comforter-Single,per piece,421,421,incl,,Y
+Household,WM-HH-033,Mattress Cover-Delicate/Large,per piece,230,230,incl,,Y
+Household,WM-HH-034,Foot Mat,per piece,71,71,incl,,Y
+Sofa & chair cleaning,WM-SF-001,Sofa Cleaning 1 seater,per piece,540,540,incl,,Y
+Sofa & chair cleaning,WM-SF-002,Sofa Cleaning 2 seater,per piece,765,765,incl,,Y
+Sofa & chair cleaning,WM-SF-003,Sofa Cleaning 3 seater,per piece,880,880,incl,,Y
+Sofa & chair cleaning,WM-SF-004,Sofa Cleaning 4 seater,per piece,1170,1170,incl,,Y
+Sofa & chair cleaning,WM-SF-005,Sofa Cleaning 5 seater,per piece,1410,1410,incl,,Y
+Sofa & chair cleaning,WM-SF-006,Sofa Cleaning 6 seater,per piece,1650,1650,incl,,Y
+Sofa & chair cleaning,WM-SF-007,Sofa Cleaning 7 seater,per piece,1880,1880,incl,,Y
+Sofa & chair cleaning,WM-SF-008,Sofa Cleaning 8 seater,per piece,2120,2120,incl,,Y
+Sofa & chair cleaning,WM-SF-009,Sofa Cleaning 9 seater,per piece,2355,2355,incl,,Y
+Sofa & chair cleaning,WM-SF-010,Sofa Cleaning 10 seater,per piece,2590,2590,incl,,Y
+Sofa & chair cleaning,WM-SF-011,Sofa Cleaning 11 seater,per piece,2830,2830,incl,,Y
+Sofa & chair cleaning,WM-SF-012,Sofa Cleaning 12 seater,per piece,3065,3065,incl,,Y
+Sofa & chair cleaning,WM-SF-013,Chair with backrest,per piece,175,175,incl,,Y
+Sofa & chair cleaning,WM-SF-014,Chair without backrest,per piece,115,115,incl,,Y
+Sofa & chair cleaning,WM-SF-015,Recliner,per piece,590,590,incl,,Y
+Sofa & chair cleaning,WM-SF-016,Pouffe,per piece,470,470,incl,,Y
+Sofa & chair cleaning,WM-SF-017,Stool,per piece,118,118,incl,,Y
+Sofa & chair cleaning,WM-SF-018,Mattress,per piece,1650,1650,incl,,Y
+Shoes cleaning,WM-SH-001,Sneakers/Sports shoes,per pair,340,340,incl,,Y
+Shoes cleaning,WM-SH-002,Slippers,per pair,236,236,incl,,Y
+Shoes cleaning,WM-SH-003,Mid Length Boots,per pair,590,590,incl,,Y
+Shoes cleaning,WM-SH-004,Knee Length Boots,per pair,772,772,incl,,Y
+Shoes cleaning,WM-SH-005,Ankle Length Boots,per pair,460,460,incl,,Y
+Shoes cleaning,WM-SH-006,Sandals,per pair,236,236,incl,,Y
+Shoes cleaning,WM-SH-007,Leather Sandals,per pair,353,353,incl,,Y
+Shoes cleaning,WM-SH-008,Canvas Shoes,per pair,340,340,incl,,Y
+Shoes cleaning,WM-SH-009,Leather Shoes,per pair,471,471,incl,,Y
+Shoes cleaning,WM-SH-010,Suede Shoes,per pair,540,540,incl,,Y
+Shoes cleaning,WM-SH-011,Party wear-women,per pair,412,412,incl,,Y
