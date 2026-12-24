@@ -127,7 +127,8 @@ h1{margin:0 0 6px;font-size:1.75rem;line-height:1.15;text-wrap:balance}
 .c-unit{font-weight:600}
 .c-mrp b.rq{font-size:1rem!important}
 .c-mrp b{display:block;font-size:1.4rem;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
-.c-act .btn{width:100%;min-height:44px;padding:0 10px;font-size:.88rem}
+.c-act .btn,.c-act .step{width:100%}
+.c-act .btn{min-height:44px;padding:0 10px;font-size:.88rem}
 @media (min-width:760px){
   .rate .hd{display:grid}
   .rate [role=row]{grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.8fr);gap:10px}
@@ -190,7 +191,35 @@ details.pol li{margin:5px 0}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--line)}
 .bar .btn{flex:1}
 .bar .btn.call{color:var(--accent);border-color:var(--accent)}
-@media (min-width:760px){.bar{display:none}body{padding-bottom:0}}
+@media (min-width:760px){.bar{display:none}body{padding-bottom:84px}}
+.btn.add{background:var(--accent);color:var(--paper)}
+.step{display:flex;align-items:center;border:2px solid var(--accent);border-radius:10px;overflow:hidden;min-height:44px}
+.step button{flex:0 0 52px;align-self:stretch;background:var(--accent-soft);color:var(--accent);border:0;font:800 1.3rem/1 var(--font);cursor:pointer}
+.step output{flex:1;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.cartbar{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:31;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;background:var(--accent);color:var(--paper);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.cartbar.show{display:flex}
+.cartbar b{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.cartbar small{display:block;opacity:.9;font-size:.8rem}
+.cartbar .btn{background:var(--paper);color:var(--accent);min-height:42px}
+@media (min-width:760px){.cartbar{left:50%;right:auto;width:min(560px,calc(100% - 24px));transform:translateX(-50%);bottom:14px}}
+dialog.cart{border:0;padding:0;background:var(--card);color:var(--ink);width:min(640px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:auto}
+@media (min-width:760px){dialog.cart{margin:auto;border-radius:16px;max-height:88vh}}
+dialog.cart::backdrop{background:rgba(5,15,25,.6)}
+.cart .hdr{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--card);border-bottom:2px solid var(--line)}
+.cart .hdr h2{margin:0;font-size:1.2rem}
+.cart .inner{padding:12px 16px 20px;display:grid;gap:14px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .ln{font-weight:700}
+.line .lu{font-size:.85rem;color:var(--muted)}
+.line .lt{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.line .step{width:140px}
+.line .rm{background:none;border:0;color:var(--off);font:600 .85rem var(--font);text-decoration:underline;cursor:pointer;justify-self:end;min-height:36px}
+.totalbox{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;background:var(--accent-soft);border-radius:10px;font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.totalbox small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+.cart fieldset{border:2px solid var(--line);border-radius:12px;padding:12px;margin:0;display:grid;gap:12px}
+.cart legend{font-weight:800;padding:0 6px}
+.cart .field input,.cart .field select,.cart .field textarea{background:var(--paper)}
+.close{min-height:40px;padding:0 14px}
 @media (max-width:420px){.top .btn span{display:none}.top .btn{padding:0 12px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -236,7 +265,7 @@ details.pol li{margin:5px 0}
 <main class="wrap">
   <div class="intro">
     <h1>Washmart price list</h1>
-    <p>Rates for dry cleaning, ironing, household items, sofa and shoe cleaning. Pick an item and tap the WhatsApp button to ask for a quote. We confirm the final bill after we see the garment.</p>
+    <p>Rates for dry cleaning, ironing, household items, sofa and shoe cleaning. Tap Add on the items you need, check your total, then send the list on WhatsApp to book a pickup. We confirm the final bill after we see the garment.</p>
     <div class="meta">
       <span>Rates effective <b id="price-date"></b></span>
             <span><b>Prices include GST.</b> No online payment. Pay at pickup or delivery.</span>
@@ -292,7 +321,7 @@ details.pol li{margin:5px 0}
   </section>
 
   <section class="panel" id="enquiry" aria-labelledby="e-h">
-    <h2 id="e-h">Request a quote</h2>
+    <h2 id="e-h">Ask a question</h2>
     <p>Fill this in and we reply on WhatsApp. The button opens WhatsApp with your details already typed. Nothing is saved on this website.</p>
     <form class="form" id="enq" novalidate>
       <div class="row">
@@ -328,7 +357,7 @@ details.pol li{margin:5px 0}
         <p>We follow the Digital Personal Data Protection Act, 2023.</p>
         <ul>
           <li>We collect only your name, mobile number, pin code and the items you list, to reply to your enquiry and arrange pickup.</li>
-          <li>This website has no accounts, no online payments and no ad trackers. The enquiry form opens WhatsApp. It does not send data to our servers.</li>
+          <li>This website has no accounts, no online payments and no ad trackers. Your item list and contact details are kept only in your own browser to save you typing again. The enquiry form opens WhatsApp. It does not send data to our servers.</li>
           <li>Messages sent on WhatsApp are handled under WhatsApp's own terms. We keep order records only as long as needed for billing and legal needs.</li>
           <li>You can ask us to correct or erase your details, or withdraw consent, by writing to <span class="ph">privacy@washmart.example</span>.</li>
           <li>Grievance contact: <span class="ph">Name of owner</span>, Washmart, Deonar, Mumbai. We reply within 7 working days.</li>
@@ -354,7 +383,7 @@ details.pol li{margin:5px 0}
           <li>All prices are in Indian rupees (₹). The price shown is per the unit listed.</li>
           <li>Prices shown are final prices and already include GST. There is nothing extra to add at billing, except any extra work we agree with you first.</li>
           <li>Prices on this page are a guide. Heavy stains, embroidery, beadwork and special fabrics may cost more. We confirm before we start.</li>
-          <li>This website is a price list only. There is no cart and no online payment.</li>
+          <li>Your list shows an estimate. The final bill is confirmed after we inspect the garments. There is no online payment: pay at pickup or delivery.</li>
         </ul>
       </div>
     </details>
@@ -388,6 +417,41 @@ details.pol li{margin:5px 0}
     <p class="legal">Washmart serves customers in India only. All prices are in ₹ INR. Disputes are subject to courts in Mumbai, Maharashtra.</p>
   </div>
 </footer>
+
+<div class="cartbar" id="cartbar" aria-live="polite">
+  <span><b id="cb-total"></b><small id="cb-count"></small></span>
+  <button class="btn" type="button" id="cb-open">View list &amp; book pickup</button>
+</div>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-h">
+  <div class="hdr"><h2 id="cart-h">Your list</h2><button class="btn line close" type="button" id="cart-close">Close</button></div>
+  <div class="inner">
+    <div id="cart-lines"></div>
+    <div class="totalbox"><span>Estimated total<small id="ct-note">GST included. Final bill after inspection.</small></span><span id="ct-total"></span></div>
+    <fieldset>
+      <legend>Pickup details</legend>
+      <div class="field"><label for="c-mode">How will you give us the clothes?</label>
+        <select id="c-mode"><option value="pickup">Pickup and delivery</option><option value="walkin">I will drop at the shop</option></select></div>
+      <div class="field" id="cw-name"><label for="c-name">Your name</label><input id="c-name" autocomplete="name"><span class="err">Enter your name.</span></div>
+      <div class="field" id="cw-phone"><label for="c-phone">Mobile number</label><input id="c-phone" inputmode="tel" autocomplete="tel-national" maxlength="14" placeholder="10-digit mobile"><span class="err">Enter a 10-digit Indian mobile number starting 6 to 9.</span></div>
+      <div id="c-addrbox" style="display:grid;gap:12px">
+        <div class="field" id="cw-addr"><label for="c-addr">Pickup address</label><textarea id="c-addr" autocomplete="street-address" placeholder="Flat / building, road, landmark, area"></textarea><span class="err">Enter your pickup address.</span></div>
+        <div class="field" id="cw-pin"><label for="c-pin">Pin code</label><input id="c-pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"><span class="err">Enter a valid 6-digit pin code.</span></div>
+      </div>
+      <div class="row">
+        <div class="field" id="cw-date"><label for="c-date">Preferred date</label><input id="c-date" type="date"><span class="err" id="cw-date-err">We are closed on Mondays. Pick another day.</span></div>
+        <div class="field"><label for="c-slot">Time slot</label>
+          <select id="c-slot"><option>10 am to 1 pm</option><option>1 pm to 4 pm</option><option>4 pm to 8 pm</option></select></div>
+      </div>
+      <div class="field"><label for="c-notes">Notes (stains, special care)</label><textarea id="c-notes"></textarea></div>
+    </fieldset>
+    <div class="actions">
+      <a class="btn wa" id="c-send" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Send on WhatsApp</a>
+      <button class="linkbtn" type="button" id="c-clear">Empty the list</button>
+    </div>
+    <p class="hint">This opens WhatsApp with your list and details typed in. We reply to confirm the pickup time and final charges. No payment is taken on this site.</p>
+  </div>
+</dialog>
 
 <div class="bar">
   <a class="btn call" data-call href="tel:+918369630741"><svg class="ico"><use href="#i-phone"/></svg>Call</a>
@@ -463,7 +527,7 @@ async function loadPrices() {
     const lm = res.headers.get("Last-Modified");
     if (lm && !isNaN(new Date(lm))) $("price-date").textContent = new Date(lm).toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"});
     buildCatalogue(await res.text());
-    render();
+    pruneCart(); render(); renderCartBar();
   } catch (e) {
     $("list").innerHTML = '<div class="empty"><p><b>Could not load the price list.</b><br>Check your connection and try again, or message us on WhatsApp.</p><button class="btn line" type="button" id="retry">Try again</button></div>';
     $("count").textContent = "";
@@ -481,8 +545,18 @@ const waLink = msg => "https://wa.me/" + SHOP.waNumber + "?text=" + encodeURICom
 const validPin = p => /^[1-9]\d{5}$/.test(p);
 
 const state = {q:"", cat:"all", sort:"cat", pin:""};
+let cart = {};   // sku -> quantity
 
 function pinLine() { return validPin(state.pin) ? "\nMy pin code: " + state.pin : ""; }
+function actHtml(it) {
+  const q = cart[it.sku] || 0;
+  if (!q) return '<button type="button" class="btn add" data-add="' + it.sku + '" aria-label="Add ' + it.name.replace(/"/g, "") + ' to your list">' + (it.price == null ? "Add (quote)" : "Add") + '</button>';
+  return stepHtml(it.sku, q, it.name);
+}
+function stepHtml(sku, q, name) {
+  const n = name.replace(/"/g, "");
+  return '<div class="step"><button type="button" data-dec="' + sku + '" aria-label="Remove one ' + n + '">−</button><output aria-label="Quantity of ' + n + '">' + q + '</output><button type="button" data-inc="' + sku + '" aria-label="Add one more ' + n + '">+</button></div>';
+}
 function itemMessage(it) {
   return "Hello " + SHOP.name + ", I would like a quote for:\n" +
     "• " + it.name + " (" + catById[it.cat].name + ")\n" +
@@ -505,18 +579,18 @@ function matches(it, ignoreCat) {
   return true;
 }
 function rowHtml(it) {
-  return '<div class="it" role="row">' +
+  return '<div class="it" role="row" data-sku="' + it.sku + '">' +
     '<div class="c-item" role="cell"><span class="nm">' + it.name + '</span><span class="sku">' + it.sku + (it.tat ? ' · ' + it.tat : '') + '</span></div>' +
     '<div class="c-unit" role="cell" data-l="Unit">' + it.unit + '</div>' +
     '<div class="c-mrp" role="cell" data-l="Price">' + (it.price == null ? '<b class="rq">On request</b>' : '<b>' + inr(it.price) + '</b>') + '</div>' +
-    '<div class="c-act" role="cell"><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(itemMessage(it)) + '" aria-label="Request quote for ' + it.name.replace(/"/g, "") + ' on WhatsApp">' + svg("chat") + 'Quote on WhatsApp</a></div>' +
+    '<div class="c-act" role="cell">' + actHtml(it) + '</div>' +
   '</div>';
 }
 function tableHtml(rows) {
   return '<div class="rate" role="table">' +
     '<div role="rowgroup"><div class="hd" role="row">' +
       '<div role="columnheader">Item / SKU</div><div role="columnheader">Unit</div><div role="columnheader">Price</div>' +
-      '<div role="columnheader">Order</div>' +
+      '<div role="columnheader">Add</div>' +
     '</div></div><div role="rowgroup">' + rows.map(rowHtml).join("") + '</div></div>';
 }
 function sorted(rows) {
@@ -587,6 +661,7 @@ function setPin(v, from) {
   state.pin = v.replace(/\D/g, "").slice(0, 6);
   if (from !== "pin") $("pin").value = state.pin;
   if (from !== "q-pin") $("q-pin").value = state.pin;
+  if (from !== "c-pin") $("c-pin").value = state.pin;
   showPin(); updateGeneralLinks(); updateEnquiry(); render();
 }
 
@@ -645,8 +720,107 @@ $("enq-wa").addEventListener("click", e => {
 document.querySelectorAll("[data-open]").forEach(a => a.addEventListener("click", () => setTimeout(openPolicy, 0)));
 addEventListener("hashchange", openPolicy);
 
+/* ---------- Cart (a list with an estimated total, sent on WhatsApp) ---------- */
+const bySku = sku => ITEMS.find(i => i.sku === sku);
+function saveCart() { try { localStorage.setItem("wm_cart", JSON.stringify(cart)); } catch (e) {} }
+function loadCart() { try { cart = JSON.parse(localStorage.getItem("wm_cart") || "{}") || {}; } catch (e) { cart = {}; } }
+function pruneCart() { Object.keys(cart).forEach(k => { if (!bySku(k) || !(cart[k] > 0)) delete cart[k]; }); saveCart(); }
+function cartTotals() {
+  let total = 0, count = 0, quote = 0;
+  Object.entries(cart).forEach(([sku, q]) => { const it = bySku(sku); if (!it) return; count += q; if (it.price == null) quote++; else total += it.price * q; });
+  return {total, count, quote};
+}
+function setQty(sku, q) {
+  if (q > 99) q = 99;
+  if (q <= 0) delete cart[sku]; else cart[sku] = q;
+  saveCart();
+  const it = bySku(sku), row = document.querySelector('.it[data-sku="' + sku + '"] .c-act');
+  if (row && it) {
+    const had = document.activeElement && document.activeElement.closest && document.activeElement.closest(".c-act") === row;
+    row.innerHTML = actHtml(it);
+    if (had) { const b = row.querySelector("[data-inc],[data-add]"); if (b) b.focus(); }
+  }
+  renderCartBar(); if ($("cart").open) renderCart();
+}
+function renderCartBar() {
+  const t = cartTotals(), bar = $("cartbar");
+  bar.classList.toggle("show", t.count > 0);
+  $("cb-total").textContent = inr(t.total) + (t.quote ? " + quote" : "");
+  $("cb-count").textContent = t.count + (t.count === 1 ? " item" : " items") + " in your list";
+}
+function renderCart() {
+  const entries = Object.keys(cart).map(sku => bySku(sku)).filter(Boolean);
+  if (!entries.length) { $("cart").close(); return; }
+  $("cart-lines").innerHTML = entries.map(it => {
+    const q = cart[it.sku];
+    return '<div class="line"><div><div class="ln">' + it.name + '</div><div class="lu">' + it.unit + ' · ' + (it.price == null ? 'price on request' : inr(it.price) + ' each') + '</div></div>' +
+      '<div class="lt">' + (it.price == null ? 'Quote' : inr(it.price * q)) + '</div>' + stepHtml(it.sku, q, it.name) +
+      '<button type="button" class="rm" data-rm="' + it.sku + '" aria-label="Remove ' + it.name.replace(/"/g, "") + ' from the list">Remove</button></div>';
+  }).join("");
+  const t = cartTotals();
+  $("ct-total").textContent = inr(t.total) + (t.quote ? " + quote" : "");
+  $("ct-note").textContent = "GST included." + (t.quote ? " " + t.quote + (t.quote === 1 ? " item is" : " items are") + " priced after we see them." : "") + " Final bill after inspection.";
+  cartLink();
+}
+function custData() {
+  return {mode:$("c-mode").value, name:$("c-name").value.trim(), phone:$("c-phone").value.replace(/[\s-]/g, "").replace(/^(\+?91|0)/, ""),
+    addr:$("c-addr").value.trim(), pin:$("c-pin").value.trim(), date:$("c-date").value, slot:$("c-slot").value, notes:$("c-notes").value.trim()};
+}
+function isMonday(v) { return v && new Date(v + "T00:00:00").getDay() === 1; }
+function cartMessage() {
+  const d = custData(), t = cartTotals(); let n = 0;
+  const lines = Object.keys(cart).map(sku => bySku(sku)).filter(Boolean).map(it => {
+    const q = cart[it.sku];
+    return ++n + ". " + it.name + " (" + it.sku + ") x" + q + " " + it.unit + " - " + (it.price == null ? "price to be quoted" : inr(it.price) + " each = " + inr(it.price * q));
+  });
+  const when = d.date ? new Date(d.date + "T00:00:00").toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short"}) + ", " + d.slot : "any day, " + d.slot;
+  return "Hello " + SHOP.name + ", I would like to book a " + (d.mode === "pickup" ? "pickup" : "drop-off") + ".\n\nMY LIST\n" + lines.join("\n") +
+    "\n\nEstimated total (GST included): " + inr(t.total) + (t.quote ? " + " + t.quote + " item(s) to be quoted" : "") +
+    "\n\nName: " + (d.name || "-") + "\nMobile: " + (d.phone || "-") +
+    (d.mode === "pickup" ? "\nAddress: " + (d.addr || "-") + "\nPin code: " + (d.pin || "-") : "\nI will drop the clothes at the shop") +
+    "\nPreferred " + (d.mode === "pickup" ? "pickup" : "drop-off") + ": " + when + (d.notes ? "\nNotes: " + d.notes : "") +
+    "\n\nPlease confirm the time and final charges.";
+}
+function cartLink() {
+  $("c-addrbox").style.display = $("c-mode").value === "pickup" ? "grid" : "none";
+  $("c-send").href = waLink(cartMessage());
+  try { const d = custData(); localStorage.setItem("wm_cust", JSON.stringify({name:d.name, phone:$("c-phone").value, addr:d.addr, pin:d.pin})); } catch (e) {}
+}
+function cartValid() {
+  const d = custData(), pk = d.mode === "pickup";
+  const checks = [["cw-name", d.name.length > 1], ["cw-phone", /^[6-9]\d{9}$/.test(d.phone)], ["cw-addr", !pk || d.addr.length > 4], ["cw-pin", !pk || validPin(d.pin)], ["cw-date", !isMonday(d.date)]];
+  let first = null;
+  checks.forEach(([id, ok]) => { $(id).classList.toggle("bad", !ok); if (!ok && !first) first = id; });
+  if (first) { const el = $(first).querySelector("input,textarea"); if (el) el.focus(); }
+  return !first;
+}
+function initCart() {
+  loadCart();
+  try { const c = JSON.parse(localStorage.getItem("wm_cust") || "{}"); $("c-name").value = c.name || ""; $("c-phone").value = c.phone || ""; $("c-addr").value = c.addr || ""; if (c.pin) setPin(c.pin, "c-pin"); } catch (e) {}
+  const today = new Date(), iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $("c-date").min = iso;
+  $("list").addEventListener("click", e => {
+    const b = e.target.closest("[data-add],[data-inc],[data-dec]"); if (!b) return;
+    const sku = b.dataset.add || b.dataset.inc || b.dataset.dec;
+    setQty(sku, (cart[sku] || 0) + (b.dataset.dec ? -1 : 1));
+  });
+  $("cart").addEventListener("click", e => {
+    if (e.target === $("cart")) { $("cart").close(); return; }
+    const b = e.target.closest("[data-inc],[data-dec],[data-rm]"); if (!b) return;
+    const sku = b.dataset.inc || b.dataset.dec || b.dataset.rm;
+    setQty(sku, b.dataset.rm ? 0 : (cart[sku] || 0) + (b.dataset.dec ? -1 : 1));
+  });
+  $("cb-open").addEventListener("click", () => { renderCart(); if (Object.keys(cart).length) $("cart").showModal(); });
+  $("cart-close").addEventListener("click", () => $("cart").close());
+  $("c-clear").addEventListener("click", () => { Object.keys(cart).forEach(k => delete cart[k]); saveCart(); $("cart").close(); render(); renderCartBar(); });
+  ["c-mode","c-name","c-phone","c-addr","c-date","c-slot","c-notes"].forEach(id => { $(id).addEventListener("input", cartLink); $(id).addEventListener("change", cartLink); });
+  $("c-pin").addEventListener("input", e => { setPin(e.target.value, "c-pin"); cartLink(); });
+  $("c-send").addEventListener("click", e => { cartLink(); if (!cartValid()) e.preventDefault(); });
+}
+
 /* ---------- Start ---------- */
 $("price-date").textContent = SHOP.priceDate;
+initCart();
 wireContacts();
 loadPrices();
 openPolicy();
