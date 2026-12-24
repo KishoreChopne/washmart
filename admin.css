@@ -1,0 +1,28 @@
+/* Layout idea: one column tool. Load CSV, apply bulk change, fix single rows, download CSV. */
+:root{--ink:#0f2433;--paper:#f2f6f9;--card:#fff;--line:#c9d6df;--muted:#4a6272;--accent:#0b5cad;--changed:#fff3bf;--bad:#b42318;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--font)}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+h1{margin:0 0 4px;font-size:1.5rem}
+h2{margin:0 0 10px;font-size:1.1rem}
+p{margin:0 0 10px;color:var(--muted)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+label{display:grid;gap:4px;font-weight:700;font-size:.85rem}
+input,select,button{font:inherit;min-height:44px;border-radius:10px}
+input,select{border:2px solid var(--line);padding:0 10px;background:#fff;color:var(--ink);width:100%}
+button{border:2px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
+button.ghost{background:#fff;color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:.9rem}
+.tablewrap{overflow-x:auto;border:2px solid var(--ink);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th{background:var(--ink);color:#fff;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;padding:10px 8px}
+td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:middle}
+td input,td select{min-height:38px;width:100%}
+td.num input{width:92px;text-align:right}
+td.chg input,td.chg select{background:var(--changed)}
+tr.off td{opacity:.5}
+.warn{color:var(--bad);font-weight:700;font-size:.8rem}
+.status{font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

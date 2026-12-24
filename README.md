@@ -4,12 +4,14 @@ Static site, no build step, no server.
 
 | File | What it is |
 |---|---|
-| `index.html` | The customer-facing price list |
+| `index.html` | Page structure (HTML) of the customer-facing price list |
+| `styles.css` | All styling for `index.html` |
+| `app.js` | All behaviour: shop settings, price loading, search, list and WhatsApp |
 | `prices.csv` | All items and prices. Edit this to change the catalogue |
-| `admin.html` | Bulk price editor (works on your device, cannot change the live site) |
+| `admin.html`, `admin.css`, `admin.js` | Bulk price editor (works on your device, cannot change the live site) |
 
 ## Before going live
-Open `index.html` in a text editor and edit the `SHOP` block near the top of the script:
+Open `app.js` in a text editor and edit the `SHOP` block at the top:
 WhatsApp number (`waNumber`, like `919876543210`), display phone, GST rate, local pin codes.
 Also replace the yellow placeholders: GSTIN, legal name, address, shop hours, privacy email.
 
