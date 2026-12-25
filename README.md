@@ -1,4 +1,4 @@
-# Washmart website
+# Washwell website
 
 Static site, no build step, no server.
 
@@ -30,7 +30,7 @@ A new category name creates a new section automatically.
 - **Cloudflare Pages**: Workers & Pages > Create > Pages > Upload assets. Free `*.pages.dev` link.
 - **GitHub Pages**: create a public repo, upload these files, then Settings > Pages > Deploy from branch `main` / root. Free `*.github.io` link. Updating prices = upload the new `prices.csv` in the GitHub web page.
 
-A custom domain (like washmart.in) can be added on any of them. The domain itself costs about ₹500 to ₹800 a year.
+A custom domain (like washwell.in) can be added on any of them. The domain itself costs about ₹500 to ₹800 a year.
 
 Note: the page must be opened through a web host (https). Opening `index.html` straight from a folder cannot load `prices.csv`.
 Anyone can open `/admin.html`, but it only edits a local copy. Rename it to something private if you prefer.

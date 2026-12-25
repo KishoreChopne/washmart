@@ -1,6 +1,6 @@
 /* ---------- Shop settings: edit these before launch ---------- */
 const SHOP = {
-  name: "Washmart",
+  name: "Washwell",
   waNumber: "918369630741",      // country code 91 + 10-digit number, no + or spaces
   phoneDisplay: "+91 83696 30741", 
   priceDate: "20 Dec 2026",
