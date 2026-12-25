@@ -17,7 +17,7 @@ const SHOP = {
 const CAT_META = {            // optional icon and short note per category name
   "Wash & fold":{icon:"drop",note:"by weight"},
   "Dry clean - Men":{icon:"hanger",note:"per piece"},
-  "Ironing":{icon:"iron",note:"press only"},
+  "Steam Ironing":{icon:"iron",note:"press only"},
   "Sofa & chair cleaning":{icon:"home",note:"by seat size"},
   "Shoes cleaning":{icon:"shoe",note:"per pair"},
   "Dry clean - Women":{icon:"hanger",note:"per piece"},
