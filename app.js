@@ -2,7 +2,10 @@
 const SHOP = {
   name: "Washwell",
   waNumber: "918369630741",      // country code 91 + 10-digit number, no + or spaces
-  phoneDisplay: "+91 83696 30741", 
+  phoneDisplay: "+91 83696 30741",
+  gstin: "",                      // add your GSTIN here to show it in the footer, e.g. "27ABCDE1234F1Z5"
+  legalName: "",                  // registered business name, shown in the footer when set
+  email: "",                      // contact email, shown in the footer and privacy policy when set
   gstRate: 18,                    // percent, added to items marked "excl" in prices.csv
   // Pin codes where pickup and delivery run (placeholder list, confirm with the shop)
   localPins: ["400088","400043","400071","400074","400075","400089","400022","400077","400042"]
@@ -169,7 +172,16 @@ function resetAll() {
 }
 
 /* ---------- Contact links ---------- */
+function fillBusiness() {
+  const li = t => { const e = document.createElement("li"); e.textContent = t; return e; };
+  const box = $("biz-extra");
+  if (SHOP.legalName) box.append(li("Legal name: " + SHOP.legalName));
+  if (SHOP.gstin) box.append(li("GSTIN: " + SHOP.gstin));
+  if (SHOP.email) { box.append(li("Email: " + SHOP.email)); $("p-email").textContent = " or by emailing " + SHOP.email; }
+  $("copy").textContent = "© " + new Date().getFullYear() + " " + (SHOP.legalName || SHOP.name) + ".";
+}
 function wireContacts() {
+  fillBusiness();
   document.querySelectorAll("[data-call]").forEach(a => a.href = "tel:+" + SHOP.waNumber);
   document.querySelectorAll("[data-phone-text]").forEach(s => s.textContent = SHOP.phoneDisplay);
   document.querySelectorAll("[data-wa],[data-wa-general]").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
