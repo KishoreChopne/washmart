@@ -126,7 +126,7 @@
       <div class="field"><label for="q-notes">Items and quantity</label><textarea id="q-notes" placeholder="e.g. 3 shirts, 1 silk saree, 2 double bedsheets"></textarea></div>
       <div class="actions">
         <a class="btn wa" id="enq-wa" href="https://wa.me/918369630741"><svg class="ico"><use href="#i-chat"/></svg>Send enquiry on WhatsApp</a>
-        <a class="btn line" data-call href="tel:+918369630741"><svg class="ico"><use href="#i-phone"/></svg>Call <span class="ph" data-phone-text>+91 83696 30741</span></a>
+        <a class="btn line" data-call href="tel:+918369630741"><svg class="ico"><use href="#i-phone"/></svg>Call <span data-phone-text>+91 83696 30741</span></a>
       </div>
       <p class="hint">Calling? Shop hours are Tue–Sun, 10:00 am – 8:00 pm (closed Monday).</p>
     </form>
@@ -199,6 +199,17 @@
     <p class="legal">Disputes are subject to courts in Mumbai, Maharashtra.</p>
   </div>
 </footer>
+
+<dialog class="calldlg" id="calldlg" aria-labelledby="cd-h">
+  <h2 id="cd-h">Call Washwell</h2>
+  <p class="cd-num" id="cd-num"></p>
+  <p class="hint">Your device cannot place calls from this page. Dial this number from your phone.</p>
+  <div class="actions">
+    <button class="btn wa" type="button" id="cd-copy">Copy number</button>
+    <button class="btn line" type="button" id="cd-close">Close</button>
+  </div>
+  <p class="hint" id="cd-msg" role="status"></p>
+</dialog>
 
 <div class="cartbar" id="cartbar" aria-live="polite">
   <span><b id="cb-total"></b><small id="cb-count"></small></span>

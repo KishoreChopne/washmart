@@ -210,6 +210,10 @@ dialog.cart::backdrop{background:rgba(5,15,25,.6)}
 .cart legend{font-weight:800;padding:0 6px}
 .cart .field input,.cart .field select,.cart .field textarea{background:var(--paper)}
 .close{min-height:40px;padding:0 14px}
-@media (max-width:420px){.top .btn span{display:none}.top .btn{padding:0 12px}}
+@media (max-width:420px){.top .btn.wa span{display:none}.top .btn{padding:0 12px}}
+dialog.calldlg{border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:20px;width:min(360px,calc(100% - 32px))}
+dialog.calldlg::backdrop{background:rgba(5,15,25,.6)}
+.calldlg h2{margin:0 0 6px;font-size:1.2rem}
+.cd-num{font:800 1.6rem/1.2 var(--font);margin:6px 0;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

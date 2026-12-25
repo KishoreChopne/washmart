@@ -173,6 +173,19 @@ function wireContacts() {
   document.querySelectorAll("[data-call]").forEach(a => a.href = "tel:+" + SHOP.waNumber);
   document.querySelectorAll("[data-phone-text]").forEach(s => s.textContent = SHOP.phoneDisplay);
   document.querySelectorAll("[data-wa],[data-wa-general]").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  // Phones dial directly. On a computer with no calling app, show the number instead of doing nothing.
+  const canDial = () => !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  document.querySelectorAll("[data-call]").forEach(a => a.addEventListener("click", e => {
+    if (canDial()) return;
+    e.preventDefault();
+    $("cd-num").textContent = SHOP.phoneDisplay; $("cd-msg").textContent = "";
+    $("calldlg").showModal();
+  }));
+  $("cd-close").addEventListener("click", () => $("calldlg").close());
+  $("cd-copy").addEventListener("click", () => {
+    const n = "+" + SHOP.waNumber;
+    (navigator.clipboard ? navigator.clipboard.writeText(n) : Promise.reject()).then(() => $("cd-msg").textContent = "Number copied.", () => $("cd-msg").textContent = "Copy failed. Note down " + SHOP.phoneDisplay + ".");
+  });
   updateGeneralLinks();
 }
 function updateGeneralLinks() {
