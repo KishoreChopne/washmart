@@ -155,7 +155,7 @@ section.panel{background:var(--card);border:2px solid var(--line);border-radius:
 .dgrid{display:grid;gap:10px;margin-top:16px}
 .dgrid div{padding:10px 12px;border-left:4px solid var(--accent);background:var(--paper);border-radius:0 8px 8px 0;font-size:.93rem}
 .dgrid b{display:block}
-@media (min-width:760px){.dgrid{grid-template-columns:repeat(3,1fr)}section.panel{padding:24px}}
+@media (min-width:760px){.dgrid{grid-template-columns:repeat(2,1fr)}section.panel{padding:24px}}
 .form{display:grid;gap:12px}
 .form .row{align-items:start}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
