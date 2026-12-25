@@ -302,7 +302,7 @@ function renderCart() {
   if (!entries.length) { $("cart").close(); return; }
   $("cart-lines").innerHTML = entries.map(it => {
     const q = cart[it.sku];
-    return '<div class="line"><div><div class="ln">' + it.name + '</div><div class="lu">' + it.unit + ' · ' + (it.price == null ? 'price on request' : inr(it.price) + ' each') + '</div></div>' +
+    return '<div class="cartline"><div><div class="ln">' + it.name + '</div><div class="lu">' + it.unit + ' · ' + (it.price == null ? 'price on request' : inr(it.price) + ' each') + '</div></div>' +
       '<div class="lt">' + (it.price == null ? 'Quote' : inr(it.price * q)) + '</div>' + stepHtml(it.sku, q, it.name) +
       '<button type="button" class="rm" data-rm="' + it.sku + '" aria-label="Remove ' + it.name.replace(/"/g, "") + ' from the list">Remove</button></div>';
   }).join("");

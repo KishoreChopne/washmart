@@ -198,12 +198,12 @@ dialog.cart::backdrop{background:rgba(5,15,25,.6)}
 .cart .hdr{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--card);border-bottom:2px solid var(--line)}
 .cart .hdr h2{margin:0;font-size:1.2rem}
 .cart .inner{padding:12px 16px 20px;display:grid;gap:14px}
-.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.line .ln{font-weight:700}
-.line .lu{font-size:.85rem;color:var(--muted)}
-.line .lt{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
-.line .step{width:140px}
-.line .rm{background:none;border:0;color:var(--off);font:600 .85rem var(--font);text-decoration:underline;cursor:pointer;justify-self:end;min-height:36px}
+.cartline{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cartline .ln{font-weight:700}
+.cartline .lu{font-size:.85rem;color:var(--muted)}
+.cartline .lt{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.cartline .step{width:140px}
+.cartline .rm{background:none;border:0;color:var(--off);font:600 .85rem var(--font);text-decoration:underline;cursor:pointer;justify-self:end;min-height:36px}
 .totalbox{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;background:var(--accent-soft);border-radius:10px;font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
 .totalbox small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
 .cart fieldset{border:2px solid var(--line);border-radius:12px;padding:12px;margin:0;display:grid;gap:12px}
