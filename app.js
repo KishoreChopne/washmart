@@ -318,7 +318,7 @@ function cartMessage() {
     "\n\nName: " + (d.name || "-") + "\nMobile: " + (d.phone || "-") +
     (d.mode === "pickup" ? "\nAddress: " + (d.addr || "-") + "\nPin code: " + (d.pin || "-") : "\nI will drop the clothes at the shop") +
     "\nPreferred " + (d.mode === "pickup" ? "pickup" : "drop-off") + ": " + when + (d.notes ? "\nNotes: " + d.notes : "") +
-    "\n\nPlease confirm the time and final charges.";
+    "\n\nPlease confirm the time and final charges.  \ncKindly note that the above is only an estimate and the final bill will be calculated after inspection of the clothes.";
 }
 function cartLink() {
   $("c-addrbox").style.display = $("c-mode").value === "pickup" ? "grid" : "none";
