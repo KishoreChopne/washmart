@@ -71,7 +71,7 @@ img,svg{max-width:100%}
 /* intro */
 
 /* controls */
-.controls{display:grid;gap:8px;padding:8px 0}
+.controls{display:grid;gap:14px;padding:18px 0 4px}
 .search{position:relative}
 .search input{width:100%;height:48px;padding:0 14px 0 44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
 .search .ico{position:absolute;left:13px;top:14px;color:var(--muted)}
@@ -233,3 +233,11 @@ footer a[data-call]{font-weight:700}
 .brand small.desc{display:none}
 @media (min-width:760px){.brand small.desc{display:block}}
 .chips{scroll-padding-inline:16px}
+.filters label{gap:6px}
+.chips{padding-top:4px;padding-bottom:12px}
+.resultbar{padding:6px 0 10px}
+.group{margin-bottom:26px}
+@media (min-width:760px){
+  .controls{grid-template-columns:2fr 1fr;align-items:end;gap:14px 16px}
+  .controls .chips{grid-column:1 / -1}
+}
