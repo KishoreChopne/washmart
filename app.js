@@ -188,7 +188,7 @@ function pinInfo(p) {
   if (!validPin(p)) return {c:"no", t:"Enter a valid 6-digit pin code.", d:"Indian pin codes have 6 digits and do not start with 0."};
   if (SHOP.localPins.includes(p)) return {c:"ok", t:"Pickup and delivery available at " + p + ".", d:"Message us on WhatsApp to fix a slot. You can also walk in."};
   if (/^(400|401|4106|4210|4212|4213|4214)/.test(p)) return {c:"mid", t:"Mumbai region: pickup on request.", d:"We may be able to collect from " + p + ". Charges and timing are confirmed on WhatsApp. Walk-in is always open."};
-  return {c:"no", t:"No regular pickup in " + p + ".", d:"We serve India only and mainly around Deonar, Mumbai. Ask us on WhatsApp if you want to courier garments within India."};
+  return {c:"no", t:"No regular pickup in " + p + ".", d:"We mainly serve Deonar and nearby areas of Mumbai. Ask us on WhatsApp if you want to courier garments."};
 }
 function showPin() {
   const r = $("pin-result"), info = pinInfo(state.pin);
