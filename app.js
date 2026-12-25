@@ -3,7 +3,6 @@ const SHOP = {
   name: "Washwell",
   waNumber: "918369630741",      // country code 91 + 10-digit number, no + or spaces
   phoneDisplay: "+91 83696 30741", 
-  priceDate: "20 Dec 2026",
   gstRate: 18,                    // percent, added to items marked "excl" in prices.csv
   // Pin codes where pickup and delivery run (placeholder list, confirm with the shop)
   localPins: ["400088","400043","400071","400074","400075","400089","400022","400077","400042"]
@@ -63,8 +62,6 @@ async function loadPrices() {
   try {
     const res = await fetch("prices.csv", {cache:"no-cache"});
     if (!res.ok) throw new Error(res.status);
-    const lm = res.headers.get("Last-Modified");
-    if (lm && !isNaN(new Date(lm))) $("price-date").textContent = new Date(lm).toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"});
     buildCatalogue(await res.text());
     pruneCart(); render(); renderCartBar();
   } catch (e) {
@@ -359,7 +356,6 @@ function initCart() {
 }
 
 /* ---------- Start ---------- */
-$("price-date").textContent = SHOP.priceDate;
 initCart();
 wireContacts();
 loadPrices();
