@@ -55,6 +55,7 @@ img,svg{max-width:100%}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .brand b{font-size:1.35rem;letter-spacing:.01em;font-weight:800}
+.brand small.aka{font-weight:700;opacity:1;letter-spacing:.01em}
 .brand small{display:block;font-size:.72rem;opacity:.85;line-height:1.1}
 .tag{width:34px;height:34px;border-radius:8px;background:#fff;color:#0f2433;display:grid;place-items:center}
 .top nav{display:flex;gap:8px}
