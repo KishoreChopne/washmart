@@ -230,6 +230,24 @@
   <p class="hint" id="cd-msg" role="status"></p>
 </dialog>
 
+<dialog class="calldlg sizedlg" id="sizedlg" aria-labelledby="sz-h">
+  <form id="sizeform" novalidate>
+    <h2 id="sz-h"></h2>
+    <p class="hint" id="sz-rate"></p>
+    <div class="szrow">
+      <div class="field"><label for="sz-l">Length</label><input id="sz-l" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div class="field"><label for="sz-b">Breadth</label><input id="sz-b" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div class="field"><label for="sz-u">Unit</label><select id="sz-u"><option value="ft">feet</option><option value="in">inches</option><option value="cm">cm</option></select></div>
+    </div>
+    <div class="field"><label for="sz-q">Number of pieces</label><input id="sz-q" type="number" inputmode="numeric" min="1" max="99" step="1" value="1"></div>
+    <div class="totalbox"><span>Price<small id="sz-area" role="status" aria-live="polite"></small></span><span id="sz-total"></span></div>
+    <div class="actions">
+      <button class="btn add" type="submit" id="sz-add" disabled>Add to list</button>
+      <button class="btn line" type="button" id="sz-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="cartbar" id="cartbar" aria-live="polite">
   <span><b id="cb-total"></b><small id="cb-count"></small></span>
   <button class="btn" type="button" id="cb-open">View list &amp; book pickup</button>

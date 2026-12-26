@@ -84,10 +84,21 @@ const waLink = msg => "https://wa.me/" + SHOP.waNumber + "?text=" + encodeURICom
 const validPin = p => /^[1-9]\d{5}$/.test(p);
 
 const state = {q:"", cat:"all", sort:"cat", pin:""};
-let cart = {};   // sku -> quantity
+let cart = {};   // key -> quantity. key is the SKU, or SKU#LxB (feet) for items sold per sq ft
+const skuOf = k => k.split("#")[0];
+const dimsOf = k => { const p = k.split("#")[1]; if (!p) return null; const [l, b] = p.split("x").map(Number); return {l, b, area: l * b}; };
+const isArea = it => /sq\s*ft/i.test(it.unit);
+const num2 = n => String(+n.toFixed(2));
+const unitPrice = (it, k) => it.price == null ? null : (dimsOf(k) ? Math.round(it.price * dimsOf(k).area) : it.price);
+const inList = sku => Object.keys(cart).filter(k => skuOf(k) === sku).reduce((n, k) => n + cart[k], 0);
 
 function pinLine() { return validPin(state.pin) ? "\nMy pin code: " + state.pin : ""; }
 function actHtml(it) {
+  if (isArea(it)) {
+    const n = inList(it.sku);
+    return '<button type="button" class="btn add" data-size="' + it.sku + '" aria-label="Enter size for ' + it.name.replace(/"/g, "") + '">' + (n ? "Add another size" : "Enter size") + '</button>' +
+      (n ? '<span class="inlist">' + n + ' in your list</span>' : '');
+  }
   const q = cart[it.sku] || 0;
   if (!q) return '<button type="button" class="btn add" data-add="' + it.sku + '" aria-label="Add ' + it.name.replace(/"/g, "") + ' to your list">' + (it.price == null ? "Add (quote)" : "Add") + '</button>';
   return stepHtml(it.sku, q, it.name);
@@ -285,17 +296,17 @@ addEventListener("hashchange", openPolicy);
 const bySku = sku => ITEMS.find(i => i.sku === sku);
 function saveCart() { try { localStorage.setItem("wm_cart", JSON.stringify(cart)); } catch (e) {} }
 function loadCart() { try { cart = JSON.parse(localStorage.getItem("wm_cart") || "{}") || {}; } catch (e) { cart = {}; } }
-function pruneCart() { Object.keys(cart).forEach(k => { if (!bySku(k) || !(cart[k] > 0)) delete cart[k]; }); saveCart(); }
+function pruneCart() { Object.keys(cart).forEach(k => { if (!bySku(skuOf(k)) || !(cart[k] > 0)) delete cart[k]; }); saveCart(); }
 function cartTotals() {
   let total = 0, count = 0, quote = 0;
-  Object.entries(cart).forEach(([sku, q]) => { const it = bySku(sku); if (!it) return; count += q; if (it.price == null) quote++; else total += it.price * q; });
+  Object.entries(cart).forEach(([key, q]) => { const it = bySku(skuOf(key)); if (!it) return; count += q; if (it.price == null) quote++; else total += unitPrice(it, key) * q; });
   return {total, count, quote};
 }
 function setQty(sku, q) {
   if (q > 99) q = 99;
   if (q <= 0) delete cart[sku]; else cart[sku] = q;
   saveCart();
-  const it = bySku(sku), row = document.querySelector('.it[data-sku="' + sku + '"] .c-act');
+  const it = bySku(skuOf(sku)), row = document.querySelector('.it[data-sku="' + skuOf(sku) + '"] .c-act');
   if (row && it) {
     const had = document.activeElement && document.activeElement.closest && document.activeElement.closest(".c-act") === row;
     row.innerHTML = actHtml(it);
@@ -310,13 +321,15 @@ function renderCartBar() {
   $("cb-count").textContent = t.count + (t.count === 1 ? " item" : " items") + " in your list";
 }
 function renderCart() {
-  const entries = Object.keys(cart).map(sku => bySku(sku)).filter(Boolean);
-  if (!entries.length) { $("cart").close(); return; }
-  $("cart-lines").innerHTML = entries.map(it => {
-    const q = cart[it.sku];
-    return '<div class="cartline"><div><div class="ln">' + it.name + '</div><div class="lu">' + it.unit + ' · ' + (it.price == null ? 'price on request' : inr(it.price) + ' each') + '</div></div>' +
-      '<div class="lt">' + (it.price == null ? 'Quote' : inr(it.price * q)) + '</div>' + stepHtml(it.sku, q, it.name) +
-      '<button type="button" class="rm" data-rm="' + it.sku + '" aria-label="Remove ' + it.name.replace(/"/g, "") + ' from the list">Remove</button></div>';
+  const keys = Object.keys(cart).filter(k => bySku(skuOf(k)));
+  if (!keys.length) { $("cart").close(); return; }
+  $("cart-lines").innerHTML = keys.map(k => {
+    const it = bySku(skuOf(k)), q = cart[k], d = dimsOf(k), up = unitPrice(it, k);
+    const label = it.name + (d ? ' (' + num2(d.l) + ' × ' + num2(d.b) + ' ft)' : '');
+    const sub = d ? num2(d.area) + ' sq ft at ' + inr(it.price) + ' per sq ft · ' + inr(up) + ' each' : it.unit + ' · ' + (up == null ? 'price on request' : inr(up) + ' each');
+    return '<div class="cartline"><div><div class="ln">' + label + '</div><div class="lu">' + sub + '</div></div>' +
+      '<div class="lt">' + (up == null ? 'Quote' : inr(up * q)) + '</div>' + stepHtml(k, q, label) +
+      '<button type="button" class="rm" data-rm="' + k + '" aria-label="Remove ' + label.replace(/"/g, "") + ' from the list">Remove</button></div>';
   }).join("");
   const t = cartTotals();
   $("ct-total").textContent = inr(t.total) + (t.quote ? " + quote" : "");
@@ -330,9 +343,10 @@ function custData() {
 function isMonday(v) { return v && new Date(v + "T00:00:00").getDay() === 1; }
 function cartMessage() {
   const d = custData(), t = cartTotals(); let n = 0;
-  const lines = Object.keys(cart).map(sku => bySku(sku)).filter(Boolean).map(it => {
-    const q = cart[it.sku];
-    return ++n + ". " + it.name + " (" + it.sku + ") x" + q + " " + it.unit + " - " + (it.price == null ? "price to be quoted" : inr(it.price) + " each = " + inr(it.price * q));
+  const lines = Object.keys(cart).filter(k => bySku(skuOf(k))).map(k => {
+    const it = bySku(skuOf(k)), q = cart[k], d = dimsOf(k), up = unitPrice(it, k);
+    const size = d ? " size " + num2(d.l) + " x " + num2(d.b) + " ft (" + num2(d.area) + " sq ft)" : "";
+    return ++n + ". " + it.name + " (" + it.sku + ")" + size + " x" + q + (d ? "" : " " + it.unit) + " - " + (up == null ? "price to be quoted" : inr(up) + " each = " + inr(up * q));
   });
   const when = d.date ? new Date(d.date + "T00:00:00").toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short"}) + ", " + d.slot : "any day, " + d.slot;
   return "Hello " + SHOP.name + ", I would like to book a " + (d.mode === "pickup" ? "pickup" : "drop-off") + ".\n\nMY LIST\n" + lines.join("\n") +
@@ -361,7 +375,8 @@ function initCart() {
   const today = new Date(), iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   $("c-date").min = iso;
   $("list").addEventListener("click", e => {
-    const b = e.target.closest("[data-add],[data-inc],[data-dec]"); if (!b) return;
+    const b = e.target.closest("[data-add],[data-inc],[data-dec],[data-size]"); if (!b) return;
+    if (b.dataset.size) { openSize(b.dataset.size); return; }
     const sku = b.dataset.add || b.dataset.inc || b.dataset.dec;
     setQty(sku, (cart[sku] || 0) + (b.dataset.dec ? -1 : 1));
   });
@@ -380,8 +395,50 @@ function initCart() {
   $("cart").addEventListener("input", e => { const f = e.target.closest(".field"); if (f) f.classList.remove("bad"); });
 }
 
+/* ---------- Size calculator for items priced per sq ft (curtains, carpets) ---------- */
+const UNIT_FT = {ft:1, in:1/12, cm:1/30.48};
+const UNIT_LABEL = {ft:"ft", in:"in", cm:"cm"};
+let sizeSku = null, sizeCalcResult = null;
+function openSize(sku) {
+  const it = bySku(sku); if (!it) return;
+  sizeSku = sku;
+  $("sz-h").textContent = it.name;
+  $("sz-rate").textContent = inr(it.price) + " per sq ft, GST included";
+  $("sz-l").value = ""; $("sz-b").value = ""; $("sz-q").value = "1";
+  sizeCalc(); $("sizedlg").showModal(); $("sz-l").focus();
+}
+function sizeCalc() {
+  const it = bySku(sizeSku), u = $("sz-u").value, f = UNIT_FT[u];
+  const l = parseFloat($("sz-l").value), b = parseFloat($("sz-b").value), q = parseInt($("sz-q").value, 10);
+  const lf = +(l * f).toFixed(2), bf = +(b * f).toFixed(2);
+  const ok = it && l > 0 && b > 0 && lf > 0 && bf > 0 && lf <= 200 && bf <= 200 && q >= 1 && q <= 99;
+  sizeCalcResult = null;
+  if (!ok) {
+    $("sz-area").textContent = (l > 0 || b > 0) ? "Enter a length and breadth above zero." : "Enter length and breadth.";
+    $("sz-total").textContent = "₹0"; $("sz-add").disabled = true; return;
+  }
+  const area = lf * bf, per = Math.round(it.price * area), total = per * q;
+  sizeCalcResult = {lf, bf, q};
+  $("sz-area").textContent = num2(l) + " × " + num2(b) + " " + UNIT_LABEL[u] + " = " + num2(area) + " sq ft. " + inr(per) + " each" + (q > 1 ? ", " + q + " pieces" : "") + ".";
+  $("sz-total").textContent = inr(total); $("sz-add").disabled = false;
+}
+function addSize() {
+  if (!sizeCalcResult) return;
+  const key = sizeSku + "#" + num2(sizeCalcResult.lf) + "x" + num2(sizeCalcResult.bf);
+  setQty(key, Math.min(99, (cart[key] || 0) + sizeCalcResult.q));
+  $("sizedlg").close();
+}
+function initSize() {
+  ["sz-l","sz-b","sz-q","sz-u"].forEach(id => { $(id).addEventListener("input", sizeCalc); $(id).addEventListener("change", sizeCalc); });
+  $("sz-add").addEventListener("click", addSize);
+  $("sz-cancel").addEventListener("click", () => $("sizedlg").close());
+  $("sizedlg").addEventListener("click", e => { if (e.target === $("sizedlg")) $("sizedlg").close(); });
+  $("sizeform").addEventListener("submit", e => { e.preventDefault(); addSize(); });
+}
+
 /* ---------- Start ---------- */
 initCart();
+initSize();
 wireContacts();
 loadPrices();
 openPolicy();
