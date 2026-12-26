@@ -317,6 +317,7 @@ function setQty(sku, q) {
 function renderCartBar() {
   const t = cartTotals(), bar = $("cartbar");
   bar.classList.toggle("show", t.count > 0);
+  document.body.classList.toggle("has-cart", t.count > 0);
   $("cb-total").textContent = inr(t.total) + (t.quote ? " + quote" : "");
   $("cb-count").textContent = t.count + (t.count === 1 ? " item" : " items") + " in your list";
 }
@@ -436,9 +437,22 @@ function initSize() {
   $("sizeform").addEventListener("submit", e => { e.preventDefault(); addSize(); });
 }
 
+/* ---------- Back to top ---------- */
+function initToTop() {
+  const b = $("totop");
+  const sync = () => { b.hidden = window.scrollY < 500; };
+  addEventListener("scroll", sync, {passive:true}); sync();
+  b.addEventListener("click", () => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0, behavior: calm ? "auto" : "smooth"});
+    document.querySelector(".brand").focus({preventScroll:true});
+  });
+}
+
 /* ---------- Start ---------- */
 initCart();
 initSize();
+initToTop();
 wireContacts();
 loadPrices();
 openPolicy();

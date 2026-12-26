@@ -250,3 +250,9 @@ dialog.sizedlg{width:min(420px,calc(100% - 32px))}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .sizedlg h2{margin:0}
 .sizedlg .hint{margin:-8px 0 0}
+
+.totop{position:fixed;right:14px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:29;width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);background:var(--card);color:var(--accent);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.totop[hidden]{display:none}
+.totop .ico{width:24px;height:24px}
+body.has-cart .totop{bottom:calc(156px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.totop{bottom:20px}body.has-cart .totop{bottom:20px}}
