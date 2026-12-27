@@ -1,8 +1,11 @@
 /* ---------- Shop settings: edit these before launch ---------- */
 const SHOP = {
   name: "Washwell",
-  waNumber: "918369630741",      // country code 91 + 10-digit number, no + or spaces
-  phoneDisplay: "+91 83696 30741",
+  // Phone / WhatsApp numbers. The first one receives list and quote messages from the website.
+  phones: [
+    {number: "918369630741", display: "+91 83696 30741"},   // country code 91 + 10 digits, no + or spaces
+    {number: "918591630741", display: "+91 85916 30741"}
+  ],
   gstin: "",                      // add your GSTIN here to show it in the footer, e.g. "27ABCDE1234F1Z5"
   legalName: "",                  // registered business name, shown in the footer when set
   email: "",                      // contact email, shown in the footer and privacy policy when set
@@ -80,6 +83,8 @@ const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 const withGst = n => Math.round(n * (1 + SHOP.gstRate / 100));
 const catById = {};
 const svg = id => '<svg class="ico" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+SHOP.waNumber = SHOP.phones[0].number;
+SHOP.phoneDisplay = SHOP.phones.map(p => p.display).join(" or ");
 const waLink = msg => "https://wa.me/" + SHOP.waNumber + "?text=" + encodeURIComponent(msg);
 const validPin = p => /^[1-9]\d{5}$/.test(p);
 
@@ -196,19 +201,21 @@ function wireContacts() {
   document.querySelectorAll("[data-call]").forEach(a => a.href = "tel:+" + SHOP.waNumber);
   document.querySelectorAll("[data-phone-text]").forEach(s => s.textContent = SHOP.phoneDisplay);
   document.querySelectorAll("[data-wa],[data-wa-general]").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
-  // Phones dial directly. On a computer with no calling app, show the number instead of doing nothing.
-  const canDial = () => !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  document.querySelectorAll("[data-call]").forEach(a => a.addEventListener("click", e => {
-    if (canDial()) return;
-    e.preventDefault();
-    $("cd-num").textContent = SHOP.phoneDisplay; $("cd-msg").textContent = "";
-    $("calldlg").showModal();
-  }));
-  $("cd-close").addEventListener("click", () => $("calldlg").close());
-  $("cd-copy").addEventListener("click", () => {
-    const n = "+" + SHOP.waNumber;
-    (navigator.clipboard ? navigator.clipboard.writeText(n) : Promise.reject()).then(() => $("cd-msg").textContent = "Number copied.", () => $("cd-msg").textContent = "Copy failed. Note down " + SHOP.phoneDisplay + ".");
+  // Footer: every number, each a tap-to-call link
+  const pl = $("phone-list");
+  SHOP.phones.forEach(p => { const li = document.createElement("li"), l = document.createElement("a"); l.href = "tel:+" + p.number; l.textContent = p.display; li.append(l); pl.append(li); });
+  // The Call buttons open a small chooser that lists every number with Call and WhatsApp links
+  const list = $("cd-list");
+  SHOP.phones.forEach(p => {
+    const li = document.createElement("li"), n = document.createElement("b"), box = document.createElement("span");
+    n.textContent = p.display;
+    const call = document.createElement("a"); call.className = "btn call2"; call.href = "tel:+" + p.number; call.textContent = "Call";
+    const wa = document.createElement("a"); wa.className = "btn wa"; wa.href = "https://wa.me/" + p.number; wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "WhatsApp";
+    box.append(call, wa); li.append(n, box); list.append(li);
   });
+  document.querySelectorAll("[data-call]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("calldlg").showModal(); }));
+  $("cd-close").addEventListener("click", () => $("calldlg").close());
+  $("calldlg").addEventListener("click", e => { if (e.target === $("calldlg")) $("calldlg").close(); });
   updateGeneralLinks();
 }
 function updateGeneralLinks() {

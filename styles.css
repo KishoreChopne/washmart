@@ -256,3 +256,11 @@ dialog.sizedlg{width:min(420px,calc(100% - 32px))}
 .totop .ico{width:24px;height:24px}
 body.has-cart .totop{bottom:calc(156px + env(safe-area-inset-bottom))}
 @media (min-width:760px){.totop{bottom:20px}body.has-cart .totop{bottom:20px}}
+.plist{margin-top:2px!important}
+.plist a{font-weight:700}
+.cd-list{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:12px}
+.cd-list li{display:grid;gap:8px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--paper)}
+.cd-list b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.cd-list span{display:flex;gap:8px}
+.cd-list .btn{flex:1;min-height:44px}
+.btn.call2{background:var(--accent);color:var(--paper)}

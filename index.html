@@ -13,7 +13,7 @@
 <meta name="claude:search" content="Mobile-first price list for Washwell (formerly Washmart Laundry Deonar), a dry clean and laundry shop in Deonar, Mumbai. Browse categories, search and filter items with unit, price in rupees, GST included, then request a quote on WhatsApp or call. Includes a pin code delivery check, enquiry form and policy links. Looks like a laundry rate card or catalogue, with no cart or checkout.">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"DryCleaningOrLaundry","name":"Washwell","alternateName":"Washmart Laundry Deonar","telephone":"+918369630741","priceRange":"₹",
+{"@context":"https://schema.org","@type":"DryCleaningOrLaundry","name":"Washwell","alternateName":"Washmart Laundry Deonar","telephone":["+918369630741","+918591630741"],"priceRange":"₹",
  "address":{"@type":"PostalAddress","streetAddress":"Shop No 2, Raikar Chambers, Deonar Village Road","addressLocality":"Mumbai","addressRegion":"Maharashtra","postalCode":"400088","addressCountry":"IN"},
  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"}]}
 </script>
@@ -145,7 +145,7 @@
       <div class="field"><label for="q-notes">Items and quantity</label><textarea id="q-notes" placeholder="e.g. 3 shirts, 1 silk saree, 2 double bedsheets"></textarea></div>
       <div class="actions">
         <a class="btn wa" id="enq-wa" href="https://wa.me/918369630741"><svg class="ico"><use href="#i-chat"/></svg>Send enquiry on WhatsApp</a>
-        <a class="btn line" data-call href="tel:+918369630741"><svg class="ico"><use href="#i-phone"/></svg>Call <span data-phone-text>+91 83696 30741</span></a>
+        <a class="btn line" data-call href="tel:+918369630741"><svg class="ico"><use href="#i-phone"/></svg>Call us</a>
       </div>
       <p class="hint">Calling? Shop hours are Tue–Sun, 10:00 am – 8:00 pm (closed Monday).</p>
     </form>
@@ -160,7 +160,7 @@
           <li>We collect only your name, mobile number, pin code and the items you list, to reply to your enquiry and arrange pickup.</li>
           <li>This website has no accounts, no online payments and no ad trackers. Your item list and contact details are kept only in your own browser to save you typing again. The enquiry form opens WhatsApp. It does not send data to our servers.</li>
           <li>Messages sent on WhatsApp are handled under WhatsApp's own terms. We keep order records only as long as needed for billing and legal needs.</li>
-          <li>You can ask us to correct or erase your details, or withdraw consent, by messaging or calling us on <span data-phone-text>+91 83696 30741</span><span id="p-email"></span>.</li>
+          <li>You can ask us to correct or erase your details, or withdraw consent, by messaging or calling us on <span data-phone-text>+91 83696 30741 or +91 85916 30741</span><span id="p-email"></span>.</li>
           <li>Grievance contact: the owner of Washwell, Deonar, Mumbai, on the number above. We reply within 7 working days.</li>
         </ul>
       </div>
@@ -201,7 +201,7 @@
       <div>
         <h3>Contact and hours</h3>
         <ul>
-          <li>Phone / WhatsApp: <a data-call href="tel:+918369630741" data-phone-text>+91 83696 30741</a></li>
+          <li>Phone / WhatsApp:<ul id="phone-list" class="plist"></ul></li>
           <li>Tue–Sun, 10:00 am – 8:00 pm</li>
           <li>Closed on Monday</li>
         </ul>
@@ -221,14 +221,10 @@
 </footer>
 
 <dialog class="calldlg" id="calldlg" aria-labelledby="cd-h">
-  <h2 id="cd-h">Call Washwell</h2>
-  <p class="cd-num" id="cd-num"></p>
-  <p class="hint">Your device cannot place calls from this page. Dial this number from your phone.</p>
-  <div class="actions">
-    <button class="btn wa" type="button" id="cd-copy">Copy number</button>
-    <button class="btn line" type="button" id="cd-close">Close</button>
-  </div>
-  <p class="hint" id="cd-msg" role="status"></p>
+  <h2 id="cd-h">Call or message us</h2>
+  <ul class="cd-list" id="cd-list"></ul>
+  <p class="hint">Tap Call on your phone. On a computer, dial from your phone or use WhatsApp.</p>
+  <div class="actions"><button class="btn line" type="button" id="cd-close">Close</button></div>
 </dialog>
 
 <dialog class="calldlg sizedlg" id="sizedlg" aria-labelledby="sz-h">
